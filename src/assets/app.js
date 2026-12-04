@@ -119,3 +119,26 @@
   var r = d.querySelector("[data-resume]");
   if (r && st.last && st.last.u) { r.href = st.last.u; r.querySelector("b").textContent = st.last.t; r.hidden = false; }
 })();
+
+// Anonymous counts: page views, pages read, calculator, search and contact taps.
+// No cookies. Skipped for anyone with a do-not-track or global privacy setting.
+(function () {
+  var n = navigator;
+  if (n.globalPrivacyControl || n.doNotTrack === "1" || !n.sendBeacon || /^(localhost|127\.)/.test(location.hostname)) return;
+  var sent = {};
+  function hit(t) {
+    if (sent[t]) return; sent[t] = 1;
+    n.sendBeacon("/api/hit", JSON.stringify({ t: t, p: location.pathname }));
+  }
+  hit("view");
+  if (document.querySelector("[data-lesson]")) addEventListener("scroll", function () {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0 || scrollY / max > 0.6) hit("read");
+  }, { passive: true });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".ask a, .btn, [data-search]") : null;
+    if (a) hit(a.hasAttribute("data-search") ? "search" : "contact");
+  });
+  var c = document.getElementById("cb");
+  if (c) c.addEventListener("input", function () { hit("calc"); });
+})();

@@ -5,5 +5,9 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "node build.mjs && node serve.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2"
   }
 }
