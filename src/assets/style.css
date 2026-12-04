@@ -252,3 +252,35 @@ dialog#search::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .hint{color:var(--soft);padding:1rem 0;font:400 .98rem var(--t)}
 @media print{.top,.ask,.path,dialog{display:none}body{padding:0;background:#fff;color:#000}}
 @media(max-width:30rem){.top a.tl{display:none}.brand b{font-size:1.35rem}}
+
+/* calculator */
+.calc{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin:1.6rem 0 1rem}
+@media(min-width:56rem){.calc{grid-template-columns:22rem 1fr}}
+.calc-in,.calc-out{background:var(--s1);padding:1.4rem}
+.calc-out{background:var(--bg);display:grid;gap:1.8rem}
+.calc label[for],.calc legend{display:block;font:700 .76rem var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 .5rem;padding:0}
+.money{display:flex;align-items:baseline;gap:.2rem;border-bottom:3px solid var(--hi);margin-bottom:1.5rem}
+.money span{font:400 3rem/1 var(--d);color:var(--hi)}
+.money input{flex:1;min-width:0;width:100%;background:none;border:0;color:var(--ink);font:400 3.6rem/1.1 var(--d);letter-spacing:.01em;padding:0}
+.money input:focus{outline:0}
+.calc fieldset{border:0;padding:0;margin:0 0 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.calc fieldset legend{grid-column:1/-1}
+.calc fieldset label{position:relative;cursor:pointer}
+.calc fieldset input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.calc fieldset span{display:block;text-align:center;padding:.75rem .5rem;border:1px solid var(--rule);border-radius:99px;font:600 .92rem var(--t);color:var(--soft)}
+.calc fieldset input:checked+span{background:var(--hi);border-color:var(--hi);color:var(--on-hi)}
+.calc fieldset input:focus-visible+span{outline:3px solid var(--hi);outline-offset:3px}
+.calc .small{margin:0}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .7rem;font:600 1rem var(--t);color:var(--ink)}
+.rl b{font:400 clamp(2.4rem,9vw,3.6rem)/.9 var(--d);color:var(--hi);letter-spacing:.01em}
+.calc .stack{height:3.2rem}.calc .stack.thin{height:1.2rem}
+.calc .seg{padding:0;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.calc .legend{margin:.8rem 0 0;font-size:.95rem}
+.calc [hidden]{display:none}
+.nums i{font-style:normal;font-variant-numeric:tabular-nums}
+/* bars grow in when seen */
+.js .bar i{transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .bar.seen i{transform:none}
+.js .dots circle.on{opacity:.15;transition:opacity .4s}
+.js .dots .seen circle.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.js .bar i{transform:none}.js .dots circle.on{opacity:1}}

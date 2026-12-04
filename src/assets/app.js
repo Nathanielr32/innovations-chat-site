@@ -43,3 +43,50 @@
     if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) open(e);
   });
 })();
+
+// Cash-out calculator and scroll motion.
+(function () {
+  var d = document, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.documentElement.classList.add("js");
+  function usd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  var c = d.querySelector("[data-calc]");
+  if (c) {
+    var inp = c.querySelector("#cb");
+    var set = function (k, v) { c.querySelectorAll('[data-o="' + k + '"]').forEach(function (e) { e.textContent = v; }); };
+    var calc = function () {
+      var b = Math.min(parseInt(inp.value.replace(/[^0-9]/g, ""), 10) || 0, 99999999);
+      var under = c.querySelector('[name="ca"]:checked').value === "u";
+      var tax = Math.round(b * 0.2), pen = under ? Math.round(b * 0.1) : 0, keep = b - tax - pen;
+      set("keep", usd(keep)); set("keep2", usd(keep)); set("pen", usd(pen)); set("tax", usd(tax)); set("all", usd(b));
+      c.querySelector('[data-r="pen"]').hidden = !under;
+      c.querySelector('[data-s="keep"]').style.flex = under ? 70 : 80;
+      c.querySelector('[data-s="pen"]').style.flex = under ? 10 : 0;
+      return b;
+    };
+    inp.addEventListener("input", function () {
+      var b = calc();
+      inp.value = b ? b.toLocaleString("en-US") : "";
+    });
+    c.querySelectorAll('[name="ca"]').forEach(function (r) { r.addEventListener("change", calc); });
+    calc();
+  }
+  if (!("IntersectionObserver" in window)) { d.documentElement.classList.remove("js"); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var t = e.target;
+      if (!t.hasAttribute("data-n")) { t.classList.add("seen"); return; }
+      if (still) return;
+      var end = +t.getAttribute("data-n"), dec = +t.getAttribute("data-d") || 0, pre = t.getAttribute("data-p") || "", t0 = null;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1100, 1), v = end * (1 - Math.pow(1 - p, 3));
+        t.textContent = pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.35 });
+  d.querySelectorAll(".bar, .dots figure, [data-n]").forEach(function (e) { io.observe(e); });
+})();

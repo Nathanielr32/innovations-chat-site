@@ -113,11 +113,41 @@ function home() {
 </div></section>
 
 <section class="sec"><div class="wrap">
+<h2>See what cashing out costs</h2>
+<div class="calc" data-calc>
+  <div class="calc-in">
+    <label for="cb">Your balance</label>
+    <div class="money"><span>$</span><input id="cb" type="text" inputmode="numeric" autocomplete="off" value="66,691" aria-describedby="cn"></div>
+    <fieldset><legend>Your age</legend>
+      <label><input type="radio" name="ca" value="u" checked><span>Under 59&frac12;</span></label>
+      <label><input type="radio" name="ca" value="o"><span>59&frac12; or older</span></label>
+    </fieldset>
+    <p class="small" id="cn">Starts at $66,691, the average forgotten 401(k). Type your own number.</p>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <div class="row">
+      <p class="rl"><span>If you cash it out</span><b data-o="keep">$46,684</b></p>
+      <div class="stack"><div class="seg s-keep" data-s="keep" style="flex:70"></div><div class="seg s-pen" data-s="pen" style="flex:10"></div><div class="seg s-tax" data-s="tax" style="flex:20"></div></div>
+      <ul class="legend">
+        <li><i class="k s-keep"></i><b data-o="keep2">$46,684</b> left for you, before any state income tax</li>
+        <li data-r="pen"><i class="k s-pen"></i><b data-o="pen">$6,669</b> extra tax of 10%, owed when you file</li>
+        <li><i class="k s-tax"></i><b data-o="tax">$13,338</b> held back by the plan for federal income tax</li>
+      </ul>
+    </div>
+    <div class="row">
+      <p class="rl"><span>If you roll it over</span><b data-o="all">$66,691</b></p>
+      <div class="stack thin"><div class="seg s-keep" style="flex:1"></div></div>
+      <ul class="legend"><li><i class="k s-keep"></i><b>$0</b> in tax. All of it stays invested.</li></ul>
+    </div>
+  </div>
+</div>
+<p class="small">Federal rules in effect for 2026. The 20% is a down payment, not the final bill. Your income tax depends on your bracket. Some people under 59&frac12; owe no extra tax. <a href="/just-left-a-job/cash-out/">See the exceptions</a>.</p>
+
 <h2>Most people leave money behind</h2>
 <div class="nums">
-  <div><b>$2.13 <small>trillion</small></b><span>sits in forgotten 401(k) accounts</span></div>
-  <div><b>31.9 <small>million</small></b><span>accounts have been left behind</span></div>
-  <div><b>$66,691</b><span>is the average balance in one of them</span></div>
+  <div><b><i data-n="2.13" data-p="$" data-d="2">$2.13</i> <small>trillion</small></b><span>sits in forgotten 401(k) accounts</span></div>
+  <div><b><i data-n="31.9" data-d="1">31.9</i> <small>million</small></b><span>accounts have been left behind</span></div>
+  <div><b><i data-n="66691" data-p="$">$66,691</i></b><span>is the average balance in one of them</span></div>
 </div>
 <p class="small">Industry estimate, July 2025. Capitalize and the Center for Retirement Research.</p>
 <div class="dots">
