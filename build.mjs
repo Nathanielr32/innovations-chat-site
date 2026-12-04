@@ -8,6 +8,13 @@ import { site, sections, situations } from "./src/site.mjs";
 const pages = [];
 for (const f of fs.readdirSync("src/pages").filter((f) => f.endsWith(".mjs")).sort())
   pages.push(...(await import(`./src/pages/${f}`)).default);
+// Drafts are left out of the live site. Preview them locally with DRAFTS=1 node build.mjs
+if (process.env.DRAFTS && fs.existsSync("src/drafts"))
+  for (const f of fs.readdirSync("src/drafts").filter((f) => f.endsWith(".mjs")).sort())
+    for (const d of (await import(`./src/drafts/${f}`)).default) {
+      pages.push(d);
+      sections.find((s) => s.id === d.section).pages.push([d.slug, d.nav]);
+    }
 const bySlug = new Map(pages.map((p) => [p.slug, p]));
 const sectionOf = (slug) => sections.find((s) => s.pages.some(([x]) => x === slug));
 const url = (slug) => (slug ? `/${slug}/` : "/");

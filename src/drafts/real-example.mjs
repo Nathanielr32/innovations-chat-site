@@ -1,0 +1,52 @@
+// DRAFT. Not built into the live site. Preview with: DRAFTS=1 node build.mjs
+// Do not publish until (1) the client has signed docs/client-example-permission.md
+// and (2) the carrier's compliance team has approved the page.
+// Every figure comes from one contract statement dated 12/03/2026. Nothing identifies the client.
+
+const SRC = {
+  finra: ["FINRA, Annuities", "https://www.finra.org/investors/investing/investment-products/annuities"],
+};
+
+export default [
+  {
+    slug: "annuities/real-example",
+    section: "annuities",
+    title: "A real contract: what leaving early would cost",
+    nav: "A real example",
+    description: "Figures from one real 10-year indexed annuity, shared with the owner's permission. See the gap between the value on the statement and the cash she would get by leaving in year two.",
+    lead: "This is a real contract, shared with the owner's permission. Her name and details are left out. She moved an old IRA into a 10-year fixed indexed annuity in February 2025. These are the figures on her statement on December 3, 2026.",
+    body: `
+<h2>Two numbers on the same statement</h2>
+<div class="bars" role="img" aria-label="On December 3, 2026 the accumulated value was 94,831.21 dollars. The surrender value was 73,113.21 dollars. The free withdrawal amount was 4,741.56 dollars.">
+  <div><div class="bar-l"><span>Accumulated value</span><b>$94,831.21</b></div><div class="bar"><i style="width:100%"></i></div></div>
+  <div><div class="bar-l"><span>Surrender value, the cash if she left that day</span><b>$73,113.21</b></div><div class="bar"><i style="width:77%"></i></div></div>
+  <div><div class="bar-l"><span>Amount she could take that year with no charge</span><b>$4,741.56</b></div><div class="bar"><i style="width:5%"></i></div></div>
+</div>
+<p class="small">All figures are from one contract statement dated <mark>December 3, 2026</mark>. They change over time.</p>
+<p>The accumulated value is the number most people look at. The surrender value is what the insurer would actually pay if she cashed out the whole contract that day. The gap is <b>$21,718.00</b>.</p>
+
+<h2>Where the gap comes from</h2>
+<ul>
+  <li><b>Withdrawal charge: $9,483.12.</b> This is the fee for leaving during the surrender period. On this statement it equals 10% of the accumulated value.</li>
+  <li><b>Market value adjustment: $1,171.24.</b> This is a change based on interest rates since she bought the contract. It can add or subtract. Here it subtracted.</li>
+  <li><b>Other adjustments: $11,063.64.</b> The statement does not list these one by one. The contract itself explains them.</li>
+</ul>
+
+<h2>What she can do without a charge</h2>
+<p>She can take out up to <b>$4,741.56</b> this contract year with no withdrawal charge. That is 5% of the accumulated value. Income tax still applies to money taken from an IRA.</p>
+<p>If she stays for the full term, the withdrawal charge ends. The gap exists only for someone who leaves early.</p>
+
+<div class="note"><b>What this example shows.</b> It shows the cost of leaving one contract early on one date. It does not show what any annuity will earn, and your contract would have its own numbers.</div>
+
+<h2>Questions to ask before you sign</h2>
+<ul>
+  <li><b>What is the surrender value in each year, in dollars?</b></li>
+  <li><b>How much can I take out each year with no charge?</b></li>
+  <li><b>Does the contract have a market value adjustment or a bonus that can be taken back?</b></li>
+  <li><b>Will I need this money before the surrender period ends?</b></li>
+</ul>
+`,
+    next: ["/annuities/fixed-indexed/", "Read how a fixed indexed annuity works", "See the cap, the floor and the surrender period."],
+    sources: [SRC.finra],
+  },
+];
