@@ -208,7 +208,7 @@ function contact() {
   const list = [
     smsNumber && [`sms:${smsNumber}`, `Text ${first}`],
     bookingUrl && [bookingUrl, `Book a call with ${first}`],
-    formUrl && [formUrl, "Leave your name and number"],
+
   ].filter(Boolean);
   const buttons = list.map(([h, t], i) => `<a class="btn${i ? " alt" : ""}" href="${h}" rel="noopener">${t}</a>`).join("");
   return shell({
@@ -217,7 +217,7 @@ function contact() {
 <p class="crumbs"><a href="/">Home</a> / Contact</p>
 <h1>Message ${first}</h1>
 <p class="lead">Tell me what kind of account you have and what you are trying to decide. I'll answer your question. There is no cost and nothing to sign up for.</p>
-<div class="who">${buttons}</div>
+<div class="who">${buttons}</div>${formUrl ? `<h2>Or leave your name and number</h2><p>Fill this in and it comes straight to me. I will call or text you back.</p><iframe class="ghl" src="${formUrl}" id="inline-${formUrl.split("/").pop()}" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Website contact form" data-height="860" data-layout-iframe-id="inline-${formUrl.split("/").pop()}" data-form-id="${formUrl.split("/").pop()}" title="Leave your name and number"></iframe><script src="https://link.msgsndr.com/js/form_embed.js" defer></script>` : ""}
 <h2>Who you are messaging</h2>
 <div class="me"><img src="/assets/nate-sm.jpg?v=1" alt="${site.author}" width="240" height="240" loading="lazy"><p>I'm ${site.author}. I own ${site.agency}, a life insurance agency, and I am a licensed insurance agent.</p></div>
 <p>If you buy a life insurance policy or an annuity through me, the insurance company pays me a commission. Leaving your money where it is, or rolling it into a new employer's plan, pays me nothing. Most of this site is about those choices, because most people with an old account need those answers first.</p>
@@ -261,7 +261,7 @@ write("_headers", `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://link.msgsndr.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://api.leadconnectorhq.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `);
