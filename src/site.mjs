@@ -97,6 +97,7 @@ export const sections = [
       ["annuities/dia", "DIA and QLAC: income that starts later"],
       ["annuities/inside-an-ira", "An annuity inside an IRA adds no extra tax deferral"],
       ["annuities/real-example", "A real contract: what leaving early would cost"],
+      ["annuities/what-if", "Try it: three ways an indexed annuity could go"],
     ],
   },
   {

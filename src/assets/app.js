@@ -201,12 +201,14 @@
   function num(e, max) { return Math.min(Math.max(parseFloat(e.value.replace(/[^0-9.]/g, "")) || 0, 0), max); }
   function pc(n) { return (n > 0 ? "+" : "") + n.toFixed(2) + "%"; }
   function draw() {
-    var amt = num(a, 99999999), cap = num(cp, 100), bonus = num(bn, 100), start = amt * (1 + bonus / 100);
+    var amt = num(a, 99999999), cap = num(cp, 30), bonus = num(bn, 30), start = amt * (1 + bonus / 100);
     var lo = [start], hi = [start], mid = [start], cr = [];
     YRS.forEach(function (y, i) {
       var r = Math.min(Math.max(y[1], 0), cap); cr.push(r);
       lo.push(lo[i]); hi.push(hi[i] * (1 + cap / 100)); mid.push(mid[i] * (1 + r / 100));
     });
+    var bl = c.querySelector("[data-bonus]"); bl.hidden = !(bonus > 0 && amt > 0);
+    bl.textContent = "All three amounts include a " + usd(start - amt) + " bonus. A bonus is usually earned over many years. Leave early and part of it can be taken back.";
     c.querySelector('[data-o="lo"]').textContent = usd(lo[10]);
     c.querySelector('[data-o="hi"]').textContent = usd(hi[10]);
     c.querySelector('[data-o="mid"]').textContent = usd(mid[10]);
@@ -225,5 +227,6 @@
   }
   a.addEventListener("input", function () { var v = draw(); a.value = v ? v.toLocaleString("en-US") : ""; });
   cp.addEventListener("input", draw); bn.addEventListener("input", draw);
+  [cp, bn].forEach(function (e) { e.addEventListener("blur", function () { e.value = String(num(e, 30)); }); });
   draw();
 })();

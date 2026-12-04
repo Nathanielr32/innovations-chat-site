@@ -1,6 +1,5 @@
-// DRAFT. Not on the live site. Preview with: DRAFTS=1 node build.mjs
 // A hypothetical tool. It names no insurer and no product.
-// Index figures: S&P 500 price change by calendar year, 2016 through 2025. Check them before publishing.
+// Index figures: S&P 500 price change by calendar year, 2016 through 2025, checked December 2026.
 
 const SRC = {
   spdji: ["S&P Dow Jones Indices, S&P 500", "https://www.spglobal.com/spdji/en/indices/equity/sp-500/"],
@@ -25,18 +24,22 @@ export default [
     <div class="pct"><input id="fc" inputmode="decimal" autocomplete="off" value="7"><span>%</span></div>
     <label for="fb">Bonus added at the start, if any</label>
     <div class="pct"><input id="fb" inputmode="decimal" autocomplete="off" value="0"><span>%</span></div>
-    <p class="small">The 7% cap is only a starting example. Caps differ by product and can change each year. Type the cap and bonus shown on your own illustration.</p>
+    <p class="small">The 7% cap is only a starting example. Caps differ by product and can change each year. Type the cap and bonus shown on your own illustration. This tool stops at 30% for each.</p>
   </div>
   <div class="calc-out" aria-live="polite">
     <div>
+      <p class="hyp">Hypothetical. Not a quote or a forecast.</p>
       <p class="rl"><span>After 10 years, if the last 10 years repeated</span><b data-o="mid"></b></p>
       <p class="rl sm"><span>Best case: it earns the cap every year</span><b data-o="hi"></b></p>
       <p class="rl sm"><span>Worst case: it earns 0% every year</span><b data-o="lo"></b></p>
     </div>
+    <p class="small" data-bonus hidden></p>
     <div data-chart></div>
   </div>
 </div>
 <p class="small">Hypothetical. These are accumulated values, not cash you could walk away with. They assume no withdrawals, a 0% floor, the same cap for all 10 years, and no fees or rider charges. A real contract can differ on every one of these.</p>
+
+<noscript><p class="note warn">This tool needs JavaScript turned on. Without it, the amounts and the chart stay empty.</p></noscript>
 
 <h2>Year by year, if the last 10 years repeated</h2>
 <p>This uses the S&amp;P 500 price change for each calendar year, without dividends. Indexed annuities do not pay dividends.</p>
