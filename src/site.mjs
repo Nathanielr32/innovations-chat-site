@@ -5,7 +5,7 @@ export const site = {
   name: "Still Yours",
   tagline: "What to do with retirement money from a job you left",
   // Set to the live address before launch, for sitemap and share links.
-  url: "https://old-account-guide.netlify.app",
+  url: "https://stillyours.innovations-financial.com",
 
   author: "Nate Ruiz",
   agency: "Innovations Financial",
@@ -14,7 +14,7 @@ export const site = {
   checked: "December 2026",
 
   // Keep false until you are ready for Google to list the site.
-  indexable: false,
+  indexable: true,
 
   contact: {
     // Booking page, pulled from the connected Calendly account.

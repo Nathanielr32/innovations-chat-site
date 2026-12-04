@@ -65,6 +65,7 @@
       var tax = Math.round(b * 0.2), pen = under ? Math.round(b * 0.1) : 0, keep = b - tax - pen;
       set("keep", usd(keep)); set("keep2", usd(keep)); set("pen", usd(pen)); set("tax", usd(tax)); set("all", usd(b));
       c.querySelector('[data-r="pen"]').hidden = !under;
+      c.querySelector('[data-r="pen2"]').hidden = !under;
       c.querySelector('[data-s="keep"]').style.flex = under ? 70 : 80;
       c.querySelector('[data-s="pen"]').style.flex = under ? 10 : 0;
       return b;

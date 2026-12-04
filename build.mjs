@@ -28,6 +28,7 @@ const first = site.author.split(" ")[0];
 // Assets are cached for a year, so each address carries a short fingerprint of its contents.
 const ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(`src/assets/${f}`)).digest("hex").slice(0, 8);
 const V = { app: ver("app.js"), hero: ver("hero3d.js") };
+const BUILT = new Date().toISOString().slice(0, 10);
 
 function shell({ title, description, slug, main, ask = "your own account" }) {
   const full = slug === "" ? `${site.name}: ${site.tagline}` : `${text(title)} | ${site.name}`;
@@ -49,7 +50,17 @@ ${canonical}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ""}
-${site.indexable ? "" : '<meta name="robots" content="noindex">'}
+${site.indexable ? "" : '<meta name="robots" content="noindex">'}${site.url ? `
+<script type="application/ld+json">${JSON.stringify(slug === "" ? {
+  "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url + "/", description: text(description),
+  publisher: { "@type": "Organization", name: site.agency, url: "https://innovations-financial.com" },
+} : {
+  "@context": "https://schema.org", "@type": "Article", headline: text(title), description: text(description),
+  url: site.url + url(slug), dateModified: BUILT, inLanguage: "en-US",
+  author: { "@type": "Person", name: site.author, jobTitle: "Licensed insurance agent", worksFor: { "@type": "Organization", name: site.agency } },
+  publisher: { "@type": "Organization", name: site.agency, url: "https://innovations-financial.com" },
+  isPartOf: { "@type": "WebSite", name: site.name, url: site.url + "/" },
+}).replace(/</g, "\\u003c")}</script>` : ""}
 <meta name="theme-color" content="#fbfaf6">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/bebas.woff2" as="font" type="font/woff2" crossorigin>
@@ -167,7 +178,7 @@ ${fiaWidget}
       <p class="rl"><span>If you cash it out, about</span><b data-o="keep">$46,684</b></p>
       <div class="stack"><div class="seg s-keep" data-s="keep" style="flex:70"></div><div class="seg s-pen" data-s="pen" style="flex:10"></div><div class="seg s-tax" data-s="tax" style="flex:20"></div></div>
       <ul class="legend">
-        <li><i class="k s-keep"></i><b data-o="keep2">$46,684</b> left after the 20% held back and the 10% extra tax. Your final federal bill can be higher or lower. State tax is not counted.</li>
+        <li><i class="k s-keep"></i><b data-o="keep2">$46,684</b> left after the 20% held back<span data-r="pen2"> and the 10% extra tax</span>. Your final federal bill can be higher or lower. State tax is not counted.</li>
         <li data-r="pen"><i class="k s-pen"></i><b data-o="pen">$6,669</b> extra tax of 10%, owed when you file</li>
         <li><i class="k s-tax"></i><b data-o="tax">$13,338</b> held back by the plan for federal income tax</li>
       </ul>
@@ -265,6 +276,10 @@ write("_headers", `/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `);
+if (site.url) write("robots.txt", site.indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n` : "User-agent: *\nDisallow: /\n");
+if (site.url) write("llms.txt", `# ${site.name}\n\n> ${site.tagline}. Plain answers for people who left a job and still have a 401(k), TSP, 403(b), 457(b), IRA or pension offer behind. Written by ${site.author} of ${site.agency}, a licensed insurance agent. General education, not tax, legal or investment advice.\n\n` +
+  sections.map((sec) => { const live = sec.pages.filter(([sl]) => bySlug.has(sl)); return live.length ? `## ${sec.title}\n` + live.map(([sl]) => `- [${text(bySlug.get(sl).title)}](${site.url}${url(sl)}): ${text(bySlug.get(sl).description)}`).join("\n") + "\n" : ""; }).filter(Boolean).join("\n") +
+  `\n## Help\n- [Ask ${first} a question about your own account](${site.url}/contact/)\n`);
 if (site.url) write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "contact", ...pages.map((p) => p.slug)].map((s) => `<url><loc>${site.url}${url(s)}</loc></url>`).join("")}</urlset>`);
 
 // ---- checks
