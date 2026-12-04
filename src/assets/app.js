@@ -90,3 +90,32 @@
   }, { threshold: 0.35 });
   d.querySelectorAll(".bar, .dots figure, [data-n]").forEach(function (e) { io.observe(e); });
 })();
+
+// Reading progress bar, pages already read, and "pick up where you left off".
+// Kept in this browser only. Nothing is sent anywhere.
+(function () {
+  var d = document, bar = d.querySelector(".prog i"), lesson = d.querySelector("[data-lesson]");
+  var store = { get: function () { try { return JSON.parse(localStorage.getItem("oag") || "{}"); } catch (e) { return {}; } },
+    set: function (v) { try { localStorage.setItem("oag", JSON.stringify(v)); } catch (e) {} } };
+  var st = store.get(); st.read = st.read || [];
+  if (lesson) {
+    var here = location.pathname, h1 = d.querySelector("h1");
+    st.last = { u: here, t: h1 ? h1.textContent : "" };
+    store.set(st);
+    var tick = function () {
+      var max = d.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(scrollY / max, 1) : 1;
+      if (bar) bar.style.transform = "scaleX(" + p + ")";
+      if (p > 0.6 && st.read.indexOf(here) < 0) { st.read.push(here); store.set(st); }
+    };
+    addEventListener("scroll", tick, { passive: true }); tick();
+  }
+  d.querySelectorAll(".toc a, .path a").forEach(function (a) {
+    if (st.read.indexOf(a.getAttribute("href")) > -1) a.classList.add("done");
+  });
+  d.querySelectorAll("[data-sec]").forEach(function (s) {
+    var n = s.querySelectorAll("a.done").length, t = s.querySelector("[data-total]");
+    if (n && t) t.textContent = n + " of " + t.getAttribute("data-total") + " read";
+  });
+  var r = d.querySelector("[data-resume]");
+  if (r && st.last && st.last.u) { r.href = st.last.u; r.querySelector("b").textContent = st.last.t; r.hidden = false; }
+})();

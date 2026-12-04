@@ -16,7 +16,7 @@ const css = fs.readFileSync("src/assets/style.css", "utf8").replace(/\s*\n\s*/g,
 const ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
 const first = site.author.split(" ")[0];
 
-function shell({ title, description, slug, main }) {
+function shell({ title, description, slug, main, ask = "your own account" }) {
   const full = slug === "" ? `${site.name}: ${site.tagline}` : `${text(title)} | ${site.name}`;
   const canonical = site.url ? `<link rel="canonical" href="${site.url}${url(slug)}">` : "";
   return `<!doctype html>
@@ -42,7 +42,7 @@ ${site.indexable ? "" : '<meta name="robots" content="noindex">'}
   <a class="brand" href="/"><i></i><b>${site.name}</b><span>by ${site.agency}</span></a>
   <a class="tl" href="/#topics">Topics</a>
   <button type="button" data-search aria-label="Search this site">${ICON}<span>Search</span></button>
-</div></header>
+</div><div class="prog" aria-hidden="true"><i></i></div></header>
 <main id="main" class="${slug === "" ? "home" : "wrap"}">
 ${main}
 </main>
@@ -52,7 +52,7 @@ ${main}
   <nav><a href="/">Home</a><a href="/just-left-a-job/">I just left a job</a><a href="/#topics">All topics</a><a href="/contact/">Contact ${first}</a></nav>
 </div></footer>
 <aside class="ask" aria-label="Contact"><div class="in">
-  <p>Question about your own account?<span>Ask ${first}. It costs nothing.</span></p>
+  <p>Question about ${ask}?<span>Ask ${first}. It costs nothing.</span></p>
   <a href="/contact/">Message ${first}</a>
 </div></aside>
 <dialog id="search" aria-label="Search">
@@ -71,12 +71,15 @@ function article(p) {
     ? `<nav class="path" aria-label="${sec.title}"><p>${sec.title}</p>${sibs.map(([s]) => `<a href="${url(s)}"${s === p.slug ? ' aria-current="page"' : ""}>${bySlug.get(s).nav}</a>`).join("")}</nav>`
     : "";
   const [nh, nt, nd] = p.next;
+  const pos = sec.pages.findIndex(([s]) => s === p.slug) + 1;
+  const mins = Math.max(1, Math.round(text(p.lead + " " + p.body).split(" ").length / 200));
+  const ask = { start: "your old 401(k)", accounts: "this kind of account", rollovers: "moving your money", iul: "an IUL", annuities: "an annuity" }[sec.id] || "your own account";
   return shell({
-    title: p.title, description: p.description, slug: p.slug,
-    main: `<article class="lay">
+    title: p.title, description: p.description, slug: p.slug, ask,
+    main: `<article class="lay" data-lesson>
 ${pathNav || "<span></span>"}
 <div class="col">
-<p class="crumbs"><a href="/">Home</a> / ${sec.title}</p>
+<p class="crumbs"><a href="/">Home</a> / ${sec.title}<span>Page ${pos} of ${sec.pages.length}. ${mins} minute read.</span></p>
 <h1>${p.title}</h1>
 <p class="lead">${p.lead}</p>
 ${p.body}
@@ -100,12 +103,13 @@ function dots(n) {
 function home() {
   const sit = situations.filter(([, , slug]) => bySlug.has(slug)).map(([t, d, slug]) =>
     `<li><a href="${url(slug)}"><b>${t}</b><span>${d}</span></a></li>`).join("");
-  const toc = sections.map((s) => { const ps = s.pages.filter(([slug]) => bySlug.has(slug)); return `<div><h3>${s.title}<small>${ps.length} ${ps.length === 1 ? "page" : "pages"}</small></h3><ul>${ps.map(([slug, t]) =>
+  const toc = sections.map((s) => { const ps = s.pages.filter(([slug]) => bySlug.has(slug)); return `<div data-sec><h3>${s.title}<small data-total="${ps.length}">${ps.length} ${ps.length === 1 ? "page" : "pages"}</small></h3><ul>${ps.map(([slug, t]) =>
     `<li><a href="${url(slug)}">${t}</a></li>`).join("")}</ul></div>`; }).join("");
   return shell({
     title: site.name, description: "Plain answers for people who changed jobs and left a 401(k), TSP, 403(b), 457(b), IRA or pension behind. Find your situation and see your options.", slug: "",
     main: `<section class="hero"><div class="wrap">
 <p class="kick">A plain guide to retirement money from an old job</p>
+<a class="resume" data-resume hidden><small>Pick up where you left off</small><b></b></a>
 <div class="hh"><h1 class="say">I left a job and I <em>still have</em></h1>
 <div><p class="sub">Pick what you have. Each one opens a short page on what you can do with it and what it costs.</p>
 <button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button></div></div>
