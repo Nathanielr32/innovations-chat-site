@@ -5,7 +5,7 @@ export const site = {
   name: "Old Account Guide",
   tagline: "What to do with retirement money from a job you left",
   // Set to the live address before launch, for sitemap and share links.
-  url: "",
+  url: "https://old-account-guide.netlify.app",
 
   author: "Nate Ruiz",
   agency: "Innovations Financial",
