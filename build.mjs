@@ -1,5 +1,6 @@
 // Static site build. No dependencies. Run: node build.mjs
 // Reads src/, writes plain HTML into dist/.
+import { fiaWidget } from "./src/pages/what-if.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -135,8 +136,16 @@ function home() {
 <a class="resume" data-resume hidden><small>Pick up where you left off</small><b></b></a>
 <div class="hh"><h1 class="say">I left a job and I <em>still have</em></h1>
 <div><p class="sub">Pick what you have. Each one opens a short page on what you can do with it and what it costs.</p>
-<button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button></div></div>
+<button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button>
+<a class="btn try" href="#try">Try the numbers on your own money</a></div></div>
 <ul class="pick">${sit}</ul>
+</div></section>
+
+<section class="sec first" id="try"><div class="wrap">
+<h2>Try the numbers before you move anything</h2>
+<p>One place old retirement money goes is an indexed annuity. Type an amount and see a worst case, a best case, and the last 10 years repeated. This is a made-up example, not any company's product.</p>
+${fiaWidget}
+<p class="small"><a href="/annuities/what-if/">See the year by year table and what this leaves out</a>. An annuity is one of several choices. <a href="/just-left-a-job/">Compare all four first</a>.</p>
 </div></section>
 
 <div class="mq" aria-hidden="true"><div>${"<span>$2.13 trillion left behind, 2025 estimate</span><i></i><span>31.9 million accounts</span><i></i><span>$66,691 in the average one</span><i></i>".repeat(3)}</div></div>

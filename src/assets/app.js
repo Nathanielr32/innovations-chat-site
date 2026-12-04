@@ -195,38 +195,41 @@
   var c = document.querySelector("[data-fia]");
   if (!c) return;
   var YRS = [[2016, 9.54], [2017, 19.42], [2018, -6.24], [2019, 28.88], [2020, 16.26], [2021, 26.89], [2022, -19.44], [2023, 24.23], [2024, 23.31], [2025, 16.39]];
-  var a = c.querySelector("#fa"), cp = c.querySelector("#fc"), bn = c.querySelector("#fb");
+  var a = c.querySelector("#fa"), cp = c.querySelector("#fc"), bn = c.querySelector("#fb"), pr = c.querySelector("#fp");
   var chart = c.querySelector("[data-chart]"), tbl = document.querySelector("[data-fia-table]");
   function usd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
   function num(e, max) { return Math.min(Math.max(parseFloat(e.value.replace(/[^0-9.]/g, "")) || 0, 0), max); }
   function pc(n) { return (n > 0 ? "+" : "") + n.toFixed(2) + "%"; }
   function draw() {
-    var amt = num(a, 99999999), cap = num(cp, 30), bonus = num(bn, 30), start = amt * (1 + bonus / 100);
+    var amt = num(a, 99999999), nocap = !/[0-9]/.test(cp.value), cap = nocap ? Infinity : num(cp, 100), par = num(pr, 400), bonus = num(bn, 50), start = amt * (1 + bonus / 100);
     var lo = [start], hi = [start], mid = [start], cr = [];
     YRS.forEach(function (y, i) {
-      var r = Math.min(Math.max(y[1], 0), cap); cr.push(r);
-      lo.push(lo[i]); hi.push(hi[i] * (1 + cap / 100)); mid.push(mid[i] * (1 + r / 100));
+      var r = Math.min(Math.max(y[1], 0) * par / 100, cap); cr.push(r);
+      lo.push(lo[i]); hi.push(nocap ? mid[i] * (1 + r / 100) : hi[i] * (1 + cap / 100)); mid.push(mid[i] * (1 + r / 100));
     });
-    var bl = c.querySelector("[data-bonus]"); bl.hidden = !(bonus > 0 && amt > 0);
-    bl.textContent = "All three amounts include a " + usd(start - amt) + " bonus. A bonus is usually earned over many years. Leave early and part of it can be taken back.";
+    var bl = c.querySelector("[data-bonus]"), notes = [];
+    if (nocap && par >= 100) notes.push("No cap with 100% or more of the S&P 500 is unusual. Check both numbers against your illustration.");
+    if (bonus > 0 && amt > 0) notes.push("These amounts include a " + usd(start - amt) + " bonus. A bonus is usually earned over many years. Leave early and part of it can be taken back.");
+    bl.hidden = !notes.length; bl.textContent = notes.join(" ");
+    c.querySelector("[data-hi]").hidden = nocap;
     c.querySelector('[data-o="lo"]').textContent = usd(lo[10]);
     c.querySelector('[data-o="hi"]').textContent = usd(hi[10]);
     c.querySelector('[data-o="mid"]').textContent = usd(mid[10]);
     var W = 360, H = 200, L = 4, R = 4, T = 10, B = 24, top = Math.max(hi[10], start * 1.02), bot = start * 0.98;
     var x = function (i) { return L + (W - L - R) * i / 10; }, yv = function (v) { return T + (H - T - B) * (1 - (v - bot) / ((top - bot) || 1)); };
     var path = function (arr) { return arr.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + yv(v).toFixed(1); }).join(""); };
-    chart.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Line chart of the three cases over 10 years. Worst case ends at ' + usd(lo[10]) + ". Last 10 years repeated ends at " + usd(mid[10]) + ". Best case ends at " + usd(hi[10]) + '.">' +
+    chart.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Line chart of the three cases over 10 years. Worst case ends at ' + usd(lo[10]) + ". Last 10 years repeated ends at " + usd(mid[10]) + (nocap ? "" : ". Best case ends at " + usd(hi[10])) + '.">' +
       '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" class="ax"/>' +
       [0, 5, 10].map(function (i) { return '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i ? (i === 10 ? "end" : "middle") : "start") + '">' + (i ? "Year " + i : "Start") + "</text>"; }).join("") +
-      '<path d="' + path(hi) + '" class="l-hi"/><path d="' + path(lo) + '" class="l-lo"/><path d="' + path(mid) + '" class="l-mid"/></svg>' +
-      '<p class="key"><span class="k-mid">Last 10 years repeated</span><span class="k-hi">Best case</span><span class="k-lo">Worst case</span></p>';
-    tbl.innerHTML = '<table class="cmp tight"><thead><tr><th>Year used</th><th>S&amp;P 500</th><th>Counted</th><th>Value</th></tr></thead><tbody>' +
+      (nocap ? "" : '<path d="' + path(hi) + '" class="l-hi"/>') + '<path d="' + path(lo) + '" class="l-lo"/><path d="' + path(mid) + '" class="l-mid"/></svg>' +
+      '<p class="key"><span class="k-mid">Last 10 years repeated</span>' + (nocap ? "" : '<span class="k-hi">Best case</span>') + '<span class="k-lo">Worst case</span></p>';
+    if (tbl) tbl.innerHTML = '<table class="cmp tight"><thead><tr><th>Year used</th><th>S&amp;P 500</th><th>Counted</th><th>Value</th></tr></thead><tbody>' +
       YRS.map(function (y, i) { return "<tr><td>" + y[0] + "</td><td>" + pc(y[1]) + "</td><td>" + pc(cr[i]) + "</td><td>" + usd(mid[i + 1]) + "</td></tr>"; }).join("") +
       "</tbody></table>";
     return amt;
   }
   a.addEventListener("input", function () { var v = draw(); a.value = v ? v.toLocaleString("en-US") : ""; });
   cp.addEventListener("input", draw); bn.addEventListener("input", draw);
-  [cp, bn].forEach(function (e) { e.addEventListener("blur", function () { e.value = String(num(e, 30)); }); });
+  pr.addEventListener("input", draw);
   draw();
 })();
