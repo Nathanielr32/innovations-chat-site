@@ -2,6 +2,8 @@
 // Reads src/, writes plain HTML into dist/.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
+import { build as bundle } from "esbuild";
 import { site, sections, situations } from "./src/site.mjs";
 const pages = [];
 for (const f of fs.readdirSync("src/pages").filter((f) => f.endsWith(".mjs")).sort())
@@ -15,6 +17,9 @@ const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&frac12;/g, "½").
 const css = fs.readFileSync("src/assets/style.css", "utf8").replace(/\s*\n\s*/g, "").replace(/\/\*.*?\*\//g, "");
 const ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
 const first = site.author.split(" ")[0];
+// Assets are cached for a year, so each address carries a short fingerprint of its contents.
+const ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(`src/assets/${f}`)).digest("hex").slice(0, 8);
+const V = { app: ver("app.js"), hero: ver("hero3d.js") };
 
 function shell({ title, description, slug, main, ask = "your own account" }) {
   const full = slug === "" ? `${site.name}: ${site.tagline}` : `${text(title)} | ${site.name}`;
@@ -60,7 +65,7 @@ ${main}
   <form class="sform" method="dialog"><input type="search" placeholder="Search: TSP, cash out, 60 days" aria-label="Search this site" autocomplete="off"><button>Close</button></form>
   <div class="results"></div>
 </dialog>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${V.app}" defer></script>${slug === "" ? `\n<script type="module" src="/assets/hero3d.js?v=${V.hero}"></script>` : ""}
 </body>
 </html>`;
 }
@@ -116,6 +121,8 @@ function home() {
 <button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button></div></div>
 <ul class="pick">${sit}</ul>
 </div></section>
+
+<div class="mq" aria-hidden="true"><div>${"<span>$2.13 trillion left behind</span><i></i><span>31.9 million accounts</span><i></i><span>$66,691 in the average one</span><i></i>".repeat(3)}</div></div>
 
 <section class="sec"><div class="wrap">
 <h2>See what cashing out costs</h2>
@@ -212,6 +219,7 @@ write("404.html", shell({ title: "Page not found", description: "Page not found.
   main: `<article class="lay"><span></span><div class="col"><h1>That page isn't here</h1><p class="lead">The link may be old. Search, or start from the home page.</p><a class="next" href="/"><small>Next</small><b>Go to the home page</b><span>Find your situation in one tap.</span></a></div></article>` }));
 
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
+await bundle({ entryPoints: ["src/assets/hero3d.js"], bundle: true, minify: true, format: "esm", target: "es2020", outfile: path.join(out, "assets/hero3d.js"), logLevel: "warning" });
 for (const f of ["app.js", "archivo.woff2", "bebas.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
 write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffdb15"/><rect x="7" y="18" width="18" height="7" fill="#0b0805"/></svg>`);
 
@@ -230,7 +238,7 @@ for (const f of all) {
   const html = fs.readFileSync(path.join(out, f), "utf8");
   if (/[—–]|&mdash;|&ndash;/.test(html)) { console.warn(`dash found in ${f}`); problems++; }
   for (const m of html.matchAll(/href="(\/[^"#]*)/g)) {
-    const t = m[1].endsWith("/") ? m[1] + "index.html" : m[1];
+    const clean = m[1].split("?")[0], t = clean.endsWith("/") ? clean + "index.html" : clean;
     if (!fs.existsSync(path.join(out, t))) { console.warn(`broken link in ${f}: ${m[1]}`); problems++; }
   }
 }

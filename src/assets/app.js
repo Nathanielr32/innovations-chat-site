@@ -142,3 +142,44 @@
   var c = document.getElementById("cb");
   if (c) c.addEventListener("input", function () { hit("calc"); });
 })();
+
+// Film-style motion: headline words rise in, sections fade up, the big band slides with the scroll.
+(function () {
+  var d = document;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var h = d.querySelector("h1");
+  if (h && !h.querySelector(".w")) {
+    h.setAttribute("aria-label", h.textContent);
+    var i = 0, split = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var f = d.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { f.appendChild(d.createTextNode(" ")); return; }
+            var o = d.createElement("span"), s = d.createElement("span");
+            o.className = "w"; s.textContent = part; s.style.setProperty("--i", i++); o.appendChild(s); f.appendChild(o);
+          });
+          node.replaceChild(f, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    };
+    split(h);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    d.querySelectorAll(".home .sec h2, .home .calc, .home .nums > div, .home .toc > div, .home .sec .next, .pick + *").forEach(function (el, n) {
+      el.classList.add("rv");
+      if (el.parentNode.matches(".nums, .toc")) el.style.setProperty("--i", Array.prototype.indexOf.call(el.parentNode.children, el) % 3);
+      io.observe(el);
+    });
+  }
+  var band = d.querySelector(".mq > div");
+  if (band) {
+    var tick = false, move = function () { tick = false; band.style.transform = "translate3d(" + (-40 - scrollY * 0.45) + "px,0,0)"; };
+    addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true });
+    move();
+  }
+})();
