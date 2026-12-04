@@ -49,7 +49,7 @@ ${canonical}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ""}
 ${site.indexable ? "" : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#06110d">
+<meta name="theme-color" content="#fbfaf6">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>

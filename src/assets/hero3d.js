@@ -32,7 +32,7 @@ async function start() {
   const pm = new PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.45;
-  scene.add(new AmbientLight(0xffffff, 0.35));
+  scene.add(new AmbientLight(0xffffff, 0.9));
   const key = new DirectionalLight(0xfff1d0, 1.7); key.position.set(-300, 400, 600); scene.add(key);
   const rim = new DirectionalLight(0xe2bd6b, 1.4); rim.position.set(400, -100, -300); scene.add(rim);
   const camera = new PerspectiveCamera(28, 1, 10, 6000);
