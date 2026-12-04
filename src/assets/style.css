@@ -338,3 +338,6 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opac
 @media(max-width:22.5rem){.cmp.tight{font-size:.8rem}.cmp.tight th{font-size:.62rem;letter-spacing:.02em}.cmp.tight th,.cmp.tight td{padding-left:.35rem!important;padding-right:.35rem!important}}
 .fia .hand{border-top:1px solid var(--rule);padding-top:1.2rem}.fia .hand p{margin:0 0 .9rem;font-size:1rem;line-height:1.5;color:var(--body)}.fia .hand b{color:var(--ink)}
 .hh .btn.try{margin-top:.8rem;font-size:1rem;padding:.9rem 1rem}
+.fia .hand{display:flex;gap:1rem;align-items:flex-start}.fia .hand img{flex:none;width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover}
+.fia .rl.sm span span{white-space:nowrap}
+.me{display:flex;gap:1.2rem;align-items:center;margin:0 0 1rem}.me img{flex:none;width:7rem;height:7rem;border-radius:50%;object-fit:cover}.me p{margin:0}
