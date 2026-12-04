@@ -224,6 +224,7 @@ b,strong{font-weight:700;color:var(--ink)}
 
 /* contact bar, always in reach */
 .ask{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:6;max-width:36rem;margin:0 auto;background:rgba(17,36,29,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #2b4a3e;border-radius:99px;padding:.45rem .45rem .45rem 1.3rem;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+@media(max-width:64rem){.ask{bottom:calc(4.1rem + env(safe-area-inset-bottom))}body{padding-bottom:9.5rem}}
 .ask .in{display:flex;align-items:center;gap:1rem}
 .ask p{margin:0;font:600 .9rem/1.25 var(--t);flex:1;color:var(--ink)}
 .ask p span{display:block;color:var(--soft);font-weight:400;font-size:.82rem}
