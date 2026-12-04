@@ -25,7 +25,7 @@ export const fiaWidget = `<div class="calc fia" data-fia>
       <img src="/assets/nate-sm.jpg?v=1" alt="Nate Ruiz" width="240" height="240" loading="lazy">
       <div>
         <p><b>Have a real illustration?</b> Send it over. I will show you where these lines sit on it, and what it leaves out. No cost.</p>
-        <a class="btn" href="/contact/">Go over my numbers with Nate</a>
+        <a class="btn" href="/contact/#fia">Go over my numbers with Nate</a>
       </div>
     </div>
   </div>
