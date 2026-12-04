@@ -1,12 +1,12 @@
 // Annuities, explained honestly. One lesson per page.
 
 const SRC = {
-  secVa: ["SEC, Variable Annuities: what you should know", "https://www.sec.gov/investor/pubs/varaquestions.htm"],
-  secIb: ["SEC, Updated Investor Bulletin: Variable Annuities", "https://www.sec.gov/resources-for-investors/investor-alerts-bulletins/ib_variableannuities"],
+  secVa: ["SEC, Variable Annuities: what you should know", "https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities/variable-annuities"],
   finra: ["FINRA, Annuities", "https://www.finra.org/investors/investing/investment-products/annuities"],
-  nolhga: ["NOLHGA, How state guaranty associations protect policyholders", "https://nolhga.com/policyholders/how-youre-protected/"],
   p575: ["IRS Publication 575, Pension and Annuity Income", "https://www.irs.gov/publications/p575"],
   early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  n2567: ["IRS Notice 2025-67, 2026 limits for retirement plans and IRAs", "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"],
+  ria: ["Retirement Income Journal, 2011-2020 FIA returns were modest, data suggests", "https://retirementincomejournal.com/article/2011-2020-fia-returns-were-modest-data-suggests/"],
   qlac: ["IRS, Instructions for Form 1098-Q, Qualifying Longevity Annuity Contract Information", "https://www.irs.gov/instructions/i1098q"],
   p590b: ["IRS Publication 590-B, Distributions from IRAs", "https://www.irs.gov/publications/p590b"],
 };
@@ -23,9 +23,9 @@ export default [
 <table class="cmp">
   <thead><tr><th>Kind</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><a href="/annuities/myga/">MYGA</a></td><td>Pays a fixed interest rate for a set number of years. It works like a bank CD, but an insurer issues it.</td></tr>
+    <tr><td><a href="/annuities/myga/">MYGA</a></td><td>Pays a fixed interest rate for a set number of years. It pays a set rate for a set term, like a bank CD. It is not a CD. An insurer issues it, it is not FDIC insured, and leaving early costs a surrender charge.</td></tr>
     <tr><td><a href="/annuities/fixed-indexed/">Fixed indexed</a></td><td>Pays interest tied to a market index, with a limit on the upside and a floor on the downside. You never own the index.</td></tr>
-    <tr><td><a href="/annuities/variable/">Variable</a></td><td>Invests your money in fund-like accounts. It can lose value. It has the highest fees.</td></tr>
+    <tr><td><a href="/annuities/variable/">Variable</a></td><td>Invests your money in fund-like accounts. It can lose value. It usually has more layers of fees than the other kinds.</td></tr>
     <tr><td><a href="/annuities/spia/">SPIA</a></td><td>You hand over a lump sum. Income starts within a year and lasts for life or a set period.</td></tr>
     <tr><td><a href="/annuities/dia/">DIA</a></td><td>The same trade, but the income starts years later. A QLAC is a DIA bought with IRA or plan money.</td></tr>
   </tbody>
@@ -34,7 +34,7 @@ export default [
 
 <h2>What all five share</h2>
 <ul>
-  <li><b>The promise is the insurer's.</b> An annuity is not a bank deposit and is not insured by the FDIC. It is only as good as the company that issued it. If an insurer fails, your state's guaranty association covers contracts up to a limit set by state law.</li>
+  <li><b>The promise is the insurer's.</b> An annuity is not a bank deposit and is not insured by the FDIC. It is only as good as the company that issued it. Check the insurer's financial strength rating before you buy.</li>
   <li><b>Getting out early costs money.</b> Most annuities have a surrender charge, which is a fee for taking out more than the contract allows during the first several years. That stretch of years is the surrender period.</li>
   <li><b>Gains are taxed as ordinary income.</b> They never get the lower capital gains rate.</li>
   <li><b>Taking gains out before 59&frac12; usually costs a 10% extra tax</b>, on top of income tax.</li>
@@ -47,7 +47,7 @@ export default [
 </div>
 `,
     next: ["/annuities/myga/", "Read about the MYGA", "Start with the simplest kind. It is the easiest one to compare."],
-    sources: [SRC.finra, SRC.secVa, SRC.nolhga, SRC.p575, SRC.early],
+    sources: [SRC.finra, SRC.secVa, SRC.p575, SRC.early],
   },
 
   {
@@ -55,7 +55,7 @@ export default [
     title: "MYGA: a fixed rate for a set term",
     nav: "MYGA",
     description: "A multi-year guaranteed annuity pays one fixed rate for a set number of years. When it fits, what it costs to leave early, and what it can't do.",
-    lead: "MYGA stands for multi-year guaranteed annuity. You give an insurer a lump sum. It pays you one fixed interest rate for a set term, often three to ten years. It is the closest thing an insurer sells to a bank CD.",
+    lead: "MYGA stands for multi-year guaranteed annuity. You give an insurer a lump sum. It pays you one fixed interest rate for a set term, often three to ten years. It pays a set rate for a set term, like a bank CD. It is not a CD. It is not FDIC insured, and leaving early costs a surrender charge.",
     body: `
 <h2>What it pays</h2>
 <div class="bars" role="img" aria-label="Five-year MYGA rates from A-rated insurers in 2026 ranged from roughly 4.5 percent to 5.65 percent.">
@@ -75,7 +75,7 @@ export default [
     <ul class="pros">
       <li>You want a known rate on money you won't need for a set number of years.</li>
       <li>You are near retirement and want part of your savings out of the market.</li>
-      <li>You would otherwise leave rollover money sitting in cash.</li>
+      <li>Some people use one for rollover money they would otherwise hold in cash.</li>
     </ul>
   </div>
   <div>
@@ -97,14 +97,14 @@ export default [
 </ol>
 `,
     next: ["/annuities/fixed-indexed/", "Read about fixed indexed annuities", "See the kind that ties your interest to the market instead of a set rate."],
-    sources: [SRC.finra, SRC.nolhga, SRC.p575],
+    sources: [SRC.finra, SRC.p575],
   },
 
   {
     slug: "annuities/fixed-indexed",
     title: "Fixed indexed annuity: market-linked interest with limits",
     nav: "Fixed indexed",
-    description: "A fixed indexed annuity credits interest tied to an index, with a cap and a floor. How the crediting works, what it has actually paid, and the long surrender periods.",
+    description: "A fixed indexed annuity credits interest tied to an index, with a cap and a floor. How the crediting works, what one review found they paid from 2011 through 2020, and the long surrender periods.",
     lead: "A fixed indexed annuity, or FIA, credits interest based on how a market index did, such as the S&P 500. You don't own the index or any stock. The insurer uses the index only as a measuring stick, and it limits how much of the gain you get.",
     body: `
 <h2>Three terms decide what you earn</h2>
@@ -116,13 +116,13 @@ export default [
 <p>Most contracts measure the index without dividends, so the gain being measured is smaller than what a stock investor earned. The insurer can also reset the cap and participation rate each year, within limits written in the contract.</p>
 
 <h2>The cap is not what people have earned</h2>
-<div class="bars" role="img" aria-label="2026 one-year S&P 500 caps ranged from roughly 8 to 12 percent. The historical average rate actually credited on fixed indexed annuities was about 3.23 percent.">
+<div class="bars" role="img" aria-label="2026 one-year S&P 500 caps ranged from roughly 8 to 12 percent. One review found the average rate actually credited on fixed indexed annuities from 2011 through 2020 was about 3.23 percent.">
   <div><div class="bar-l"><span>S&amp;P 500 one-year cap, high end, 2026</span><b>12%</b></div><div class="bar"><i style="width:100%"></i></div></div>
   <div><div class="bar-l"><span>S&amp;P 500 one-year cap, low end, 2026</span><b>8%</b></div><div class="bar"><i style="width:67%"></i></div></div>
-  <div><div class="bar-l"><span>Historical average rate actually credited</span><b>3.23%</b></div><div class="bar"><i style="width:27%"></i></div></div>
+  <div><div class="bar-l"><span>Average rate actually credited, 2011 through 2020</span><b>3.23%</b></div><div class="bar"><i style="width:27%"></i></div></div>
 </div>
-<p class="small">Caps of roughly <mark>8% to 12%</mark> are 2026 figures. The historical average credited rate is about <mark>3.23%</mark>.</p>
-<p>The cap is the best possible year. The average includes the flat and down years that are credited 0%. Plan around the average.</p>
+<p class="small">Caps of roughly <mark>8% to 12%</mark> are 2026 figures. One review of industry data found the average credited rate from 2011 through 2020 was about <mark>3.23%</mark>. Caps were lower in those years, so this is not a forecast.</p>
+<p>The cap is the best possible year. The average includes the flat and down years that are credited 0%. The insurer can also lower the cap each year, down to a minimum written in the contract. Ask for that minimum.</p>
 
 <h2>Fees and the surrender period</h2>
 <p>The base contract often has no stated yearly fee. The cost is the cap and the participation rate. An income rider, which is an add-on that guarantees lifetime withdrawals, charges a yearly fee taken from your account value.</p>
@@ -148,22 +148,22 @@ export default [
 </div>
 `,
     next: ["/annuities/variable/", "Read about variable annuities", "See the kind that is invested in the market and can lose value."],
-    sources: [SRC.finra, SRC.nolhga, SRC.p575],
+    sources: [SRC.finra, SRC.ria, SRC.p575],
   },
 
   {
     slug: "annuities/variable",
-    title: "Variable annuity: invested, with the highest fees",
+    title: "Variable annuity: invested, with several layers of fees",
     nav: "Variable",
     description: "A variable annuity invests in fund-like subaccounts and can lose value. The layers of fees the SEC describes, surrender charges, and when it fits.",
-    lead: "A variable annuity puts your money into subaccounts, which work like mutual funds held inside the contract. The value goes up and down with the market. It can lose money. Of the five kinds, it has the most fees.",
+    lead: "A variable annuity puts your money into subaccounts, which work like mutual funds held inside the contract. The value goes up and down with the market. It can lose money. Of the five kinds, it usually has the most layers of fees.",
     body: `
 <h2>The layers of fees</h2>
-<p>The SEC describes these as typical:</p>
+<p>The SEC gives these examples:</p>
 <table class="cmp">
-  <thead><tr><th>Fee</th><th>Typical size, per the SEC</th></tr></thead>
+  <thead><tr><th>Fee</th><th>Example size, per the SEC</th></tr></thead>
   <tbody>
-    <tr><td>Base contract fee, also called the mortality and expense charge</td><td>Around <mark>1.25%</mark> a year</td></tr>
+    <tr><td>Base contract fee, also called the mortality and expense charge</td><td>For example, <mark>1.25%</mark> a year</td></tr>
     <tr><td>Administration fee</td><td>Around <mark>0.15%</mark> a year</td></tr>
     <tr><td>Fund fees for each subaccount</td><td>Varies by fund</td></tr>
     <tr><td>Optional riders, such as a guaranteed income or a larger death benefit</td><td>Extra, charged yearly</td></tr>
@@ -172,13 +172,13 @@ export default [
 <p>These are charged every year on your whole balance, in good years and bad. The contract's prospectus lists every fee. Add them up before you compare it with anything else.</p>
 
 <h2>The surrender period</h2>
-<p>Take money out in the early years and you usually pay a surrender charge. The SEC's example is <mark>7%</mark> in the first year, stepping down by one point each year after. Many contracts let you take out a portion each year without the charge.</p>
+<p>Take money out in the early years and you usually pay a surrender charge. An older SEC guide used this example: <mark>7%</mark> in the first year, stepping down by one point each year after. Many contracts let you take out a portion each year without the charge.</p>
 
 <div class="pc">
   <div>
     <h2>When it fits</h2>
     <ul class="pros">
-      <li>You have already filled your 401(k) and IRA for the year and want more tax-deferred growth. The 2026 limits are $24,500 for a 401(k) and $7,500 for an IRA.</li>
+      <li>You have already filled your 401(k) and IRA for the year and want more tax-deferred growth. The 2026 limits are $24,500 for a 401(k) and $7,500 for an IRA if you are under 50. They are higher at 50 and older.</li>
       <li>You want market growth and are willing to pay for a guaranteed income rider.</li>
       <li>You will hold it for a long time. The SEC says tax deferral outweighs the costs only as a long-term investment.</li>
     </ul>
@@ -195,12 +195,12 @@ export default [
 </div>
 
 <div class="note warn">
-  <b>Rollover money rarely belongs here</b>
+  <b>Rollover money and variable annuities</b>
   <p>The main reason to accept a variable annuity's fees is tax deferral. Money in an IRA already has it. Inside an IRA you pay the fees and get no added tax benefit.</p>
 </div>
 `,
     next: ["/annuities/spia/", "Read about the SPIA", "See the kind built for income instead of growth."],
-    sources: [SRC.secVa, SRC.secIb, SRC.finra],
+    sources: [SRC.secVa, SRC.finra, SRC.n2567],
   },
 
   {
@@ -220,7 +220,7 @@ export default [
 
 <h2>Fees and the surrender period</h2>
 <p>There is no yearly fee and no surrender period, because there is no account to surrender. The insurer's costs and the agent's commission are already inside the payment you are quoted.</p>
-<p>That is also the catch. Once you buy, the lump sum is gone. You can't change your mind and take it back.</p>
+<p>That is also the catch. Once you buy, the lump sum is gone. After a short free-look period set by your state, you can't change your mind and take it back.</p>
 
 <h2>Choices that change the payment</h2>
 <ul>
@@ -249,7 +249,7 @@ export default [
 </div>
 `,
     next: ["/annuities/dia/", "Read about the DIA and QLAC", "See what changes when the income starts years from now."],
-    sources: [SRC.finra, SRC.p575, SRC.nolhga],
+    sources: [SRC.finra, SRC.p575],
   },
 
   {
@@ -265,7 +265,7 @@ export default [
 
 <h2>QLAC: a DIA bought with IRA or plan money</h2>
 <p>QLAC stands for qualifying longevity annuity contract. It is a DIA that meets IRS rules, bought with money from a traditional IRA or an employer plan.</p>
-<p>The reason it exists is RMDs. An RMD, or required minimum distribution, is the amount the IRS makes you take out of pre-tax retirement accounts each year once you reach a set age. Money you put in a QLAC is left out of that calculation until the income starts.</p>
+<p>The reason it exists is RMDs. An RMD, or required minimum distribution, is the amount the IRS makes you take out of pre-tax retirement accounts each year once you reach age 73, under 2026 rules. Money you put in a QLAC is left out of that calculation until the income starts.</p>
 <table class="cmp">
   <thead><tr><th>QLAC rule</th><th>Detail</th></tr></thead>
   <tbody>
@@ -296,7 +296,7 @@ export default [
 </div>
 `,
     next: ["/annuities/inside-an-ira/", "Read: an annuity inside an IRA adds no extra tax deferral", "This matters most if your money is coming from an old 401(k) or IRA."],
-    sources: [SRC.qlac, SRC.finra, SRC.p590b],
+    sources: [SRC.qlac, SRC.n2567, SRC.finra, SRC.p590b],
   },
 
   {
@@ -316,7 +316,7 @@ export default [
   <thead><tr><th>Guarantee</th><th>Kind that offers it</th></tr></thead>
   <tbody>
     <tr><td>A fixed rate for a set term</td><td><a href="/annuities/myga/">MYGA</a></td></tr>
-    <tr><td>No loss of principal when the market falls</td><td><a href="/annuities/myga/">MYGA</a>, <a href="/annuities/fixed-indexed/">fixed indexed</a></td></tr>
+    <tr><td>No loss from a market drop, if you stay to the end of the term. Rider fees, surrender charges and market value adjustments can still lower the value.</td><td><a href="/annuities/myga/">MYGA</a>, <a href="/annuities/fixed-indexed/">fixed indexed</a></td></tr>
     <tr><td>Income for life</td><td><a href="/annuities/spia/">SPIA</a>, <a href="/annuities/dia/">DIA</a>, or an income rider</td></tr>
   </tbody>
 </table>
@@ -324,16 +324,16 @@ export default [
 
 <h2>Two traps specific to IRAs</h2>
 <ul class="cons">
-  <li><b>RMDs still apply.</b> An RMD is the yearly withdrawal the IRS requires from pre-tax accounts once you reach a set age. An annuity in an IRA does not excuse you, with the limited exception of a QLAC. Make sure the contract lets you take RMDs without a surrender charge.</li>
-  <li><b>The surrender period can outlast your plans.</b> If you need the money for a house, a job loss or a medical bill during the surrender period, you pay the charge, plus income tax, plus the 10% extra tax if you are under 59&frac12;.</li>
+  <li><b>RMDs still apply.</b> An RMD is the yearly withdrawal the IRS requires from pre-tax accounts once you reach age 73, under 2026 rules. An annuity in an IRA does not excuse you, with the limited exception of a QLAC. Make sure the contract lets you take RMDs without a surrender charge.</li>
+  <li><b>The surrender period can outlast your plans.</b> If you need the money during the surrender period, you pay the charge plus income tax. You may also owe the 10% extra tax if you are under 59&frac12;. There are exceptions, such as some first-home and medical costs.</li>
 </ul>
 
 <div class="note">
   <b>Rule of thumb</b>
-  <p>For IRA money, compare the annuity with a plain investment in the same IRA. If the guarantee is not worth the cost and the lock-up, the plain investment wins, because the tax treatment is identical.</p>
+  <p>For IRA money, compare the annuity with a plain investment in the same IRA. If the guarantee is not worth the cost and the lock-up to you, the plain investment costs less. The tax treatment is identical.</p>
 </div>
 `,
     next: ["/annuities/real-example/", "See a real contract", "Real figures from one statement. See what leaving early would cost."],
-    sources: [SRC.secVa, SRC.secIb, SRC.qlac, SRC.p590b],
+    sources: [SRC.secVa, SRC.qlac, SRC.n2567, SRC.p590b],
   },
 ];

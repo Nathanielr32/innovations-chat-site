@@ -68,6 +68,7 @@ ${main}
 <footer class="foot"><div class="wrap">
   <p>Written by ${site.author} of ${site.agency}. I am a licensed insurance agent. If you buy life insurance or an annuity through me, the insurance company pays me a commission. Nothing else on this site earns me money.</p>
   <p>This site is general education. It is not tax, legal or investment advice, and it does not recommend any product for you. Rules and numbers were last checked in ${site.checked}. Tax rules have exceptions. Check your own numbers with a tax professional before you move money.</p>
+  <p>Annuity and life insurance guarantees depend on the insurer's ability to pay. These products are not bank deposits and are not FDIC insured.</p>
   <p>${site.name} is not connected to or endorsed by any employer, retirement plan, the Thrift Savings Plan, the IRS or any government agency.</p>
   <p>This site counts page views without cookies. It does not record who you are.</p>
   <nav><a href="/">Home</a><a href="/just-left-a-job/">I just left a job</a><a href="/#topics">All topics</a><a href="/contact/">Contact ${first}</a></nav>

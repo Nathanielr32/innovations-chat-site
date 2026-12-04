@@ -32,10 +32,10 @@ export default [
 </ul>
 
 <h2>What she can do without a charge</h2>
-<p>She can take out up to <b>$4,741.56</b> this contract year with no withdrawal charge. That is 5% of the accumulated value. Income tax still applies to money taken from an IRA.</p>
-<p>If she stays for the full term, the withdrawal charge ends. That charge applies only to someone who leaves early.</p>
+<p>She can take out up to <b>$4,741.56</b> this contract year with no withdrawal charge. That is 5% of the accumulated value. Income tax still applies to pre-tax money taken from an IRA. Under 2026 rules, a 10% extra tax can also apply before age 59&frac12;.</p>
+<p>If she stays for the full 10-year term, the withdrawal charge ends. Until then, it applies to a full cash-out and to any withdrawal above the free amount. The market value adjustment is separate from it.</p>
 
-<div class="note"><b>What this example shows.</b> It shows the cost of leaving one contract early on one date. It does not show what any annuity will earn, and your contract would have its own numbers.</div>
+<div class="note"><b>What this example shows.</b> It shows the cost of leaving one contract early on one date. It does not show what any annuity will earn, and your contract would have its own numbers. These figures are not typical and are not a forecast. The insurer's name is left out. Every guarantee in an annuity depends on the insurer's ability to pay. An annuity is not a bank deposit and is not FDIC insured.</div>
 
 <h2>The full statement</h2>
 <table class="cmp">
@@ -57,7 +57,7 @@ export default [
 
 <h2>How you know this is real</h2>
 <ul>
-  <li><b>Every line is here, including the ones that don't flatter the product.</b> A made-up example would not show a surrender value $21,718.00 below the account value.</li>
+  <li><b>Every line is here.</b> That includes the surrender value, which was $21,718.00 below the accumulated value on December 3, 2026.</li>
   <li><b>The owner gave permission.</b> She agreed to let these figures be shown with her name and details left out.</li>
   <li><b>You can see the original.</b> Ask Nate on a call. He will show you the insurer's statement with her name, address and contract number covered.</li>
   <li><b>It is dated.</b> These figures are from one day. The page will be updated when a new statement comes out, and the old figures will stay.</li>

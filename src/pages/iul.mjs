@@ -2,13 +2,13 @@
 
 const SRC = {
   chart: ["IRS Rollover Chart", "https://www.irs.gov/pub/irs-tege/rollover_chart.pdf"],
-  mec: ["IRS Rev. Proc. 2008-39, definition and tax treatment of a modified endowment contract", "https://www.irs.gov/pub/irs-drop/rp-08-39.pdf"],
-  naicA: ["NAIC Life Insurance (A) Committee materials, sample indexed universal life illustration (cap, floor, participation rate, charges, loans)", "https://content.naic.org/sites/default/files/call_materials/CEJ%20John%20Hancock%20%20illustration%20att3.pdf"],
-  naicB: ["NAIC Life Insurance (A) Committee materials, sample indexed universal life illustration (asset charge, loans, lapse)", "https://content.naic.org/sites/default/files/call_materials/CEJ%20Lincoln%20Max%20Income%20illustration%20att1.pdf"],
+  mec: ["IRS Rev. Proc. 2008-39, which restates the MEC rules and sets the process for fixing an accidental MEC", "https://www.irs.gov/pub/irs-drop/rp-08-39.pdf"],
+  naicA: ["Sample insurer illustration filed with an NAIC working group by the Center for Economic Justice (cap, floor, participation rate, charges, loans)", "https://content.naic.org/sites/default/files/call_materials/CEJ%20John%20Hancock%20%20illustration%20att3.pdf"],
+  naicB: ["Sample insurer illustration filed with an NAIC working group by the Center for Economic Justice (asset charge, loans, lapse)", "https://content.naic.org/sites/default/files/call_materials/CEJ%20Lincoln%20Max%20Income%20illustration%20att1.pdf"],
   p525: ["IRS Publication 525, Taxable and Nontaxable Income (life insurance proceeds)", "https://www.irs.gov/publications/p525"],
   roll: ["IRS, Rollovers of retirement plan and IRA distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"],
   early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
-  given: ["Cap range and the $100,000 flat-year illustration: figures supplied by the site author, 2026", ""],
+  given: ["Cap range and the $100,000 flat-year example: prepared by the site author, 2026. The example is made up and is not from a real policy", ""],
 };
 
 export default [
@@ -54,7 +54,7 @@ export default [
 
 <div class="note">
   <b>A plain test</b>
-  <p>If you would not buy the life insurance on its own, an IUL is probably the wrong tool. The death benefit is the main thing you are paying for.</p>
+  <p>A common test: would you buy the life insurance on its own? The death benefit is the main thing you are paying for.</p>
 </div>
 `,
     next: ["/iul/crediting/", "Read how crediting works", "See how a cap, a floor and a participation rate turn an index change into interest."],
@@ -87,7 +87,7 @@ export default [
     <tr><td>Down 12%</td><td>0%, the floor</td></tr>
   </tbody>
 </table>
-<p class="small">The credit is applied before policy charges. Charges still come out in every one of these years.</p>
+<p class="small">These credits are shown before policy charges. Charges come out every month in every one of these years.</p>
 
 <h2>Three things that are easy to miss</h2>
 <ul class="cons">
@@ -141,7 +141,7 @@ export default [
 
 <div class="note">
   <b>The flat-year example</b>
-  <p>In a year when the index goes nowhere, the charges still come out. A $100,000 cash value can end that year at about <mark>$98,000</mark>. See <a href="/iul/zero-floor-myth/">the 0% floor myth</a>.</p>
+  <p>Here is a made-up example for 2026. The index goes nowhere and charges total $2,000. A $100,000 cash value ends the year at <mark>$98,000</mark>. Your own charges are on your annual statement. See <a href="/iul/zero-floor-myth/">the 0% floor myth</a>.</p>
 </div>
 `,
     next: ["/iul/loans/", "Read about policy loans", "Loans are how most people take money out of an IUL. They have their own risks."],
@@ -210,7 +210,7 @@ export default [
     lead: "MEC stands for modified endowment contract. It is what the tax law calls a life insurance policy that was funded too quickly. A MEC is still life insurance, but it loses the tax break on loans and withdrawals.",
     body: `
 <h2>The 7-pay test</h2>
-<p>The law sets a limit on how much you can pay into a policy during its <mark>first 7 years</mark>. The limit is based on the premiums that would pay the policy up in seven level yearly payments. Pay in more than that at any point in those years and the policy becomes a MEC.</p>
+<p>The law sets a limit on how much you can pay into a policy during its <mark>first 7 years</mark>. The limit is based on the premiums that would pay the policy up in seven level yearly payments. Pay in more than that at any point in those years and the policy becomes a MEC. A big change to the policy, such as raising the death benefit, starts a new 7-year test. So a policy can become a MEC after its first 7 years.</p>
 <p>The insurer calculates the limit for your policy. It is shown on the illustration, often as the "7-pay premium".</p>
 
 <h2>What changes when a policy is a MEC</h2>
@@ -218,7 +218,7 @@ export default [
   <thead><tr><td></td><th>Not a MEC</th><th>MEC</th></tr></thead>
   <tbody>
     <tr><td>Loans</td><td>Not taxed while the policy is in force</td><td>Taxed as income, up to the gain in the policy</td></tr>
-    <tr><td>Withdrawals</td><td>Your premiums come out first, untaxed</td><td>Gain comes out first, taxed</td></tr>
+    <tr><td>Withdrawals</td><td>Your premiums usually come out first, untaxed. A cash-out tied to a cut in the death benefit in the first 15 years can be taxed.</td><td>Gain comes out first, taxed</td></tr>
     <tr><td>Under 59&frac12;</td><td>No extra tax</td><td><mark>10% extra tax</mark> on the taxable part, with few exceptions</td></tr>
     <tr><td>Death benefit</td><td>Generally free of income tax</td><td>Generally free of income tax</td></tr>
   </tbody>
@@ -230,7 +230,7 @@ export default [
 
 <h2>Three facts to know</h2>
 <ul>
-  <li>Once a policy is a MEC, it stays a MEC. It can't be undone later.</li>
+  <li>Once a policy is a MEC, it almost always stays one. The insurer can fix an overpayment only in narrow cases, such as returning the extra premium within 60 days after the policy year ends. Don't count on it.</li>
   <li>Reducing the death benefit in the first 7 years can turn a policy into a MEC after the fact.</li>
   <li>A MEC is not always a mistake. If you only want the death benefit and never plan to borrow, the MEC rules may not affect you.</li>
 </ul>
@@ -248,7 +248,7 @@ export default [
     slug: "iul/zero-floor-myth",
     title: "Myth: the 0% floor means you can't lose money",
     nav: "0% floor myth",
-    description: "The 0% floor in an IUL applies to the index credit, not to fees. A $100,000 IUL can fall to about $98,000 in a flat year.",
+    description: "The 0% floor in an IUL applies to the index credit, not to fees. In a made-up 2026 example, $2,000 of charges takes a $100,000 cash value to $98,000 in a flat year.",
     lead: "The 0% floor is real. In a year the index falls, the index credit is zero, not negative. But the floor only covers the credit. It does not cover the charges, and the charges come out every month.",
     body: `
 <h2>A flat year, in dollars</h2>
@@ -283,7 +283,7 @@ export default [
 <p>Two flat or down years in a row mean two years of charges with no credit. The balance falls both years.</p>
 
 <h2>The fair comparison</h2>
-<p>An index fund can fall much more than 2% in a bad year. An IUL will not do that. In exchange, it gives up gains above the <a href="/iul/crediting/">cap</a>, leaves out dividends, and charges for insurance every year, including the good ones.</p>
+<p>An index fund can fall much more than 2% in a bad year. An IUL's index credit can't go below the floor, so a market drop alone does not cut the cash value. Charges and loan interest still can. In exchange, it gives up gains above the <a href="/iul/crediting/">cap</a>, leaves out dividends, and charges for insurance every year, including the good ones.</p>
 
 <div class="note">
   <b>How to check your own policy</b>
@@ -321,7 +321,7 @@ export default [
   <li>A large withdrawal can push part of your income into a higher bracket for that year.</li>
   <li>The policy then takes out <a href="/iul/fees-and-surrender/">charges</a> in its early years, on top of the tax already paid.</li>
   <li>One large premium usually makes the policy a <a href="/iul/mec/">MEC</a>, which removes the tax break on loans.</li>
-  <li>The money leaves an account protected from most creditors.</li>
+  <li>The money leaves an account with strong federal protection from creditors. Protection for life insurance cash value depends on your state.</li>
 </ul>
 
 <h2>Words to listen for</h2>
@@ -329,7 +329,7 @@ export default [
 
 <div class="note">
   <b>If you want both</b>
-  <p>You can roll the old account into an IRA or a new plan with no tax, and pay for life insurance from your paycheck. The two decisions don't have to be tied together.</p>
+  <p>Some people roll the old account into an IRA or a new plan with no tax, and pay for life insurance from their paycheck. The two decisions don't have to be tied together.</p>
 </div>
 `,
     next: ["/just-left-a-job/", "Go back to the four options", "See the choices for an old account that are not taxed."],
