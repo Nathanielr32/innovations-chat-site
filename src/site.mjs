@@ -20,7 +20,7 @@ export const site = {
     // Booking page, pulled from the connected Calendly account.
     bookingUrl: "https://calendly.com/nate-ruiz-1991",
     // Optional: GoHighLevel form link. When set, it shows as a second button.
-    formUrl: "",
+    formUrl: "https://api.leadconnectorhq.com/widget/form/2ehqESkbnhTjH8XZOKJz",
     // Optional: mobile number for a "Text me" button, like "+15551234567".
     smsNumber: "",
   },
