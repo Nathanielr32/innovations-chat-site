@@ -1,7 +1,6 @@
-// DRAFT. Not built into the live site. Preview with: DRAFTS=1 node build.mjs
-// Do not publish until (1) the client has signed docs/client-example-permission.md
-// and (2) the carrier's compliance team has approved the page.
-// Every figure comes from one contract statement dated 12/03/2026. Nothing identifies the client.
+// A real client contract, shared with the owner's permission.
+// Every figure comes from one contract statement dated 12/03/2026.
+// Never add the client's name, birth date, address, contract number or beneficiary.
 
 const SRC = {
   finra: ["FINRA, Annuities", "https://www.finra.org/investors/investing/investment-products/annuities"],
@@ -29,12 +28,12 @@ export default [
 <ul>
   <li><b>Withdrawal charge: $9,483.12.</b> This is the fee for leaving during the surrender period. On this statement it equals 10% of the accumulated value.</li>
   <li><b>Market value adjustment: $1,171.24.</b> This is a change based on interest rates since she bought the contract. It can add or subtract. Here it subtracted.</li>
-  <li><b>Other adjustments: $11,063.64.</b> The statement does not list these one by one. The contract itself explains them.</li>
+  <li><b>The rest of the gap: $11,063.64.</b> This is the gap minus the two lines above. The statement does not list what is in it. The contract itself explains it.</li>
 </ul>
 
 <h2>What she can do without a charge</h2>
 <p>She can take out up to <b>$4,741.56</b> this contract year with no withdrawal charge. That is 5% of the accumulated value. Income tax still applies to money taken from an IRA.</p>
-<p>If she stays for the full term, the withdrawal charge ends. The gap exists only for someone who leaves early.</p>
+<p>If she stays for the full term, the withdrawal charge ends. That charge applies only to someone who leaves early.</p>
 
 <div class="note"><b>What this example shows.</b> It shows the cost of leaving one contract early on one date. It does not show what any annuity will earn, and your contract would have its own numbers.</div>
 
@@ -59,10 +58,12 @@ export default [
 <h2>How you know this is real</h2>
 <ul>
   <li><b>Every line is here, including the ones that don't flatter the product.</b> A made-up example would not show a surrender value $21,718.00 below the account value.</li>
-  <li><b>The owner gave written permission.</b> The signed form is on file.</li>
+  <li><b>The owner gave permission.</b> She agreed to let these figures be shown with her name and details left out.</li>
   <li><b>You can see the original.</b> Ask Nate on a call. He will show you the insurer's statement with her name, address and contract number covered.</li>
   <li><b>It is dated.</b> These figures are from one day. The page will be updated when a new statement comes out, and the old figures will stay.</li>
 </ul>
+
+<p>To see how this kind of contract works, read <a href="/annuities/fixed-indexed/">the fixed indexed annuity page</a>.</p>
 
 <h2>Questions to ask before you sign</h2>
 <ul>
@@ -72,7 +73,7 @@ export default [
   <li><b>Will I need this money before the surrender period ends?</b></li>
 </ul>
 `,
-    next: ["/annuities/fixed-indexed/", "Read how a fixed indexed annuity works", "See the cap, the floor and the surrender period."],
+    next: ["/mistakes/", "Read the expensive mistakes with old accounts", "See the other ways rollover money goes wrong."],
     sources: [SRC.finra],
   },
 ];

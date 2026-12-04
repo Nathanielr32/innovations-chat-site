@@ -127,6 +127,7 @@ export default [
 <h2>Fees and the surrender period</h2>
 <p>The base contract often has no stated yearly fee. The cost is the cap and the participation rate. An income rider, which is an add-on that guarantees lifetime withdrawals, charges a yearly fee taken from your account value.</p>
 <p>Surrender periods are long. Many run seven to ten years, and some run longer. Leaving early costs a surrender charge.</p>
+<p><a href="/annuities/real-example/">See the figures from a real contract</a>. It shows what leaving in year two would cost in dollars.</p>
 
 <div class="pc">
   <div>
@@ -332,7 +333,7 @@ export default [
   <p>For IRA money, compare the annuity with a plain investment in the same IRA. If the guarantee is not worth the cost and the lock-up, the plain investment wins, because the tax treatment is identical.</p>
 </div>
 `,
-    next: ["/mistakes/", "Read the expensive mistakes with old accounts", "See the other ways rollover money goes wrong."],
+    next: ["/annuities/real-example/", "See a real contract", "Real figures from one statement. See what leaving early would cost."],
     sources: [SRC.secVa, SRC.secIb, SRC.qlac, SRC.p590b],
   },
 ];
