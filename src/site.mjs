@@ -13,6 +13,9 @@ export const site = {
   // The date the rules and numbers on the site were last checked.
   checked: "December 2026",
 
+  // IndexNow key (Bing and other engines). The build publishes it at /<key>.txt.
+  indexNowKey: "a617db4f4e97f889fd64cdc032944470",
+
   // Keep false until you are ready for Google to list the site.
   indexable: true,
 

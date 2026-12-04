@@ -276,6 +276,7 @@ write("_headers", `/*
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `);
+if (site.indexNowKey) write(`${site.indexNowKey}.txt`, site.indexNowKey);
 if (site.url) write("robots.txt", site.indexable ? `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n` : "User-agent: *\nDisallow: /\n");
 if (site.url) write("llms.txt", `# ${site.name}\n\n> ${site.tagline}. Plain answers for people who left a job and still have a 401(k), TSP, 403(b), 457(b), IRA or pension offer behind. Written by ${site.author} of ${site.agency}, a licensed insurance agent. General education, not tax, legal or investment advice.\n\n` +
   sections.map((sec) => { const live = sec.pages.filter(([sl]) => bySlug.has(sl)); return live.length ? `## ${sec.title}\n` + live.map(([sl]) => `- [${text(bySlug.get(sl).title)}](${site.url}${url(sl)}): ${text(bySlug.get(sl).description)}`).join("\n") + "\n" : ""; }).filter(Boolean).join("\n") +
