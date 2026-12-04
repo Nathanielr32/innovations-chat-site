@@ -1,0 +1,45 @@
+// Search. The index loads only when someone opens search.
+(function () {
+  var dlg = document.getElementById("search");
+  if (!dlg) return;
+  var input = dlg.querySelector("input"), out = dlg.querySelector(".results"), idx = null;
+  function norm(s) { return s.toLowerCase().replace(/[()’'.,:;?$%]/g, "").replace(/½/g, " 12").replace(/\s+/g, " ").trim(); }
+  var alias = { "401k": "401k", "403b": "403b", "457b": "457b", "457": "457b", "thrift": "tsp", "rollover": "roll", "rollovers": "roll", "rolling": "roll", "withdraw": "cash", "withdrawal": "cash", "penalty": "10", "taxes": "tax", "lost": "lost", "forgotten": "lost", "annuities": "annuity", "teacher": "403b", "federal": "tsp", "military": "tsp" };
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("/search-index.json").then(function (r) { return r.json(); }).then(function (d) {
+      idx = d.map(function (p) { return { p: p, t: norm(p.t), d: norm(p.d), h: norm(p.h), x: norm(p.x) }; });
+      return idx;
+    });
+  }
+  function run() {
+    var q = norm(input.value);
+    if (!q) { out.innerHTML = '<p class="hint">Try "TSP", "cash out", "60 days" or "Rule of 55".</p>'; return; }
+    var words = q.split(" ").map(function (w) { return alias[w] || w; });
+    var hits = [];
+    idx.forEach(function (e) {
+      var score = 0, all = true;
+      words.forEach(function (w) {
+        var s = 0;
+        if (e.t.indexOf(w) > -1) s += 10;
+        if (e.h.indexOf(w) > -1) s += 4;
+        if (e.d.indexOf(w) > -1) s += 3;
+        if (e.x.indexOf(w) > -1) s += 1;
+        if (!s) all = false;
+        score += s;
+      });
+      if (all) hits.push([score, e.p]);
+    });
+    hits.sort(function (a, b) { return b[0] - a[0]; });
+    out.innerHTML = hits.length
+      ? hits.slice(0, 12).map(function (h) { return '<a href="' + h[1].u + '"><b>' + h[1].t + "</b><span>" + h[1].d + "</span></a>"; }).join("")
+      : '<p class="hint">Nothing found for that. Try fewer words, or the account name.</p>';
+  }
+  function open(e) { if (e) e.preventDefault(); dlg.showModal(); input.focus(); load().then(run); }
+  document.querySelectorAll("[data-search]").forEach(function (b) { b.addEventListener("click", open); });
+  input.addEventListener("input", function () { if (idx) run(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) open(e);
+  });
+})();
