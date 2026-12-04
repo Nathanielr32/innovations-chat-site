@@ -219,7 +219,7 @@ function contact() {
 <p class="lead">Tell me what kind of account you have and what you are trying to decide. I'll answer your question. There is no cost and nothing to sign up for.</p>
 <div class="who">${buttons}</div>
 <h2>Who you are messaging</h2>
-<p>I'm ${site.author}. I own ${site.agency}, a life insurance agency, and I am a licensed insurance agent.</p>
+<div class="me"><img src="/assets/nate-sm.jpg?v=1" alt="${site.author}" width="240" height="240" loading="lazy"><p>I'm ${site.author}. I own ${site.agency}, a life insurance agency, and I am a licensed insurance agent.</p></div>
 <p>If you buy a life insurance policy or an annuity through me, the insurance company pays me a commission. Leaving your money where it is, or rolling it into a new employer's plan, pays me nothing. Most of this site is about those choices, because most people with an old account need those answers first.</p>
 <h2>What helps me answer faster</h2>
 <ul>
@@ -246,7 +246,7 @@ write("404.html", shell({ title: "Page not found", description: "Page not found.
 
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
 await bundle({ entryPoints: ["src/assets/hero3d.js"], bundle: true, minify: true, format: "esm", target: "es2020", outfile: path.join(out, "assets/hero3d.js"), logLevel: "warning" });
-for (const f of ["app.js", "archivo.woff2", "bebas.woff2", "share.png"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
+for (const f of ["app.js", "archivo.woff2", "bebas.woff2", "share.png", "nate-sm.jpg"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
 write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#e2bd6b"/><rect x="7" y="18" width="18" height="7" fill="#0a1410"/></svg>`);
 
 write("search-index.json", JSON.stringify(pages.map((p) => ({
