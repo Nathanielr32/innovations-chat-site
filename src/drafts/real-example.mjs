@@ -38,6 +38,32 @@ export default [
 
 <div class="note"><b>What this example shows.</b> It shows the cost of leaving one contract early on one date. It does not show what any annuity will earn, and your contract would have its own numbers.</div>
 
+<h2>The full statement</h2>
+<table class="cmp">
+  <thead><tr><th>Line on the statement</th><th>December 3, 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Type</td><td>Indexed annuity, 10-year term</td></tr>
+    <tr><td>Tax status</td><td>IRA</td></tr>
+    <tr><td>Bought</td><td>February 2025</td></tr>
+    <tr><td>Accumulated value</td><td>$94,831.21</td></tr>
+    <tr><td>Withdrawal charge</td><td>$9,483.12</td></tr>
+    <tr><td>Market value adjustment</td><td>Minus $1,171.24</td></tr>
+    <tr><td>Surrender value</td><td>$73,113.21</td></tr>
+    <tr><td>Free withdrawal amount</td><td>$4,741.56</td></tr>
+    <tr><td>Estimated death benefit</td><td>$96,062.36</td></tr>
+    <tr><td>Withdrawals this contract year</td><td>None</td></tr>
+    <tr><td>Withdrawals since she bought it</td><td>None</td></tr>
+  </tbody>
+</table>
+
+<h2>How you know this is real</h2>
+<ul>
+  <li><b>Every line is here, including the ones that don't flatter the product.</b> A made-up example would not show a surrender value $21,718.00 below the account value.</li>
+  <li><b>The owner gave written permission.</b> The signed form is on file.</li>
+  <li><b>You can see the original.</b> Ask Nate on a call. He will show you the insurer's statement with her name, address and contract number covered.</li>
+  <li><b>It is dated.</b> These figures are from one day. The page will be updated when a new statement comes out, and the old figures will stay.</li>
+</ul>
+
 <h2>Questions to ask before you sign</h2>
 <ul>
   <li><b>What is the surrender value in each year, in dollars?</b></li>
