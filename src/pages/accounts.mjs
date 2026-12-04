@@ -5,9 +5,9 @@ const SRC = {
   roll: ["IRS, Rollovers of retirement plan and IRA distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"],
   n2613: ["IRS Notice 2026-13, Safe harbor explanations for eligible rollover distributions", "https://www.irs.gov/pub/irs-drop/n-26-13.pdf"],
   p560: ["IRS Publication 560, Retirement Plans for Small Business", "https://www.irs.gov/pub/irs-pdf/p560.pdf"],
-  early: ["IRS, Exceptions to tax on early distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
   chart: ["IRS Rollover Chart", "https://www.irs.gov/pub/irs-tege/rollover_chart.pdf"],
-  p4484: ["IRS Publication 4484, Plan Feature Comparison Chart", "https://www.irs.gov/pub/irs-pdf/p4484.pdf"],
+  p4484: ["IRS Publication 4484, Plan Feature Comparison Chart (2021 edition)", "https://www.irs.gov/pub/irs-pdf/p4484.pdf"],
   p575: ["IRS Publication 575, Pension and Annuity Income", "https://www.irs.gov/publications/p575"],
   p590a: ["IRS Publication 590-A, Contributions to IRAs (rollover rules)", "https://www.irs.gov/publications/p590a"],
   p590b: ["IRS Publication 590-B, Distributions from IRAs (inherited IRAs)", "https://www.irs.gov/publications/p590b"],
@@ -60,7 +60,7 @@ export default [
 
 <div class="note">
   <b>For reference</b>
-  <p>The most an employee can put into a 401(k) in 2026 is $24,500. A rollover does not count against that limit.</p>
+  <p>In 2026 an employee under 50 can put up to $24,500 into a 401(k). People 50 or older can put in more. The limit changes most years. A rollover does not count against it.</p>
 </div>
 `,
     next: ["/just-left-a-job/", "Compare the four options side by side", "See what each choice keeps and what it gives up."],
@@ -88,9 +88,9 @@ export default [
   <li><b>Leave it in the TSP.</b> No tax. You keep the TSP funds and their low costs.</li>
   <li><b>Roll it into a new employer's plan</b> if that plan accepts rollovers. No tax as a direct rollover.</li>
   <li><b>Roll it into an IRA.</b> No tax as a direct rollover.</li>
-  <li><b>Take it out.</b> Taxed as income. A payment made to you has 20% held back for federal tax.</li>
+  <li><b>Take it out.</b> Taxed as income. A one-time payment made to you has 20% held back for federal tax. Long-running installments and annuity payments use different withholding rules.</li>
 </ul>
-<p>You can also take part and leave the rest. The TSP allows partial withdrawals, monthly or yearly installments, and a life annuity purchase after you separate.</p>
+<p>You can also take part and leave the rest. After you separate, the TSP allows partial withdrawals, installments paid monthly, every three months or yearly, and a life annuity purchase.</p>
 
 <h2>Traps specific to the TSP</h2>
 <ul class="cons">
@@ -258,7 +258,7 @@ export default [
 </div>
 `,
     next: ["/mistakes/", "Read: Expensive mistakes with old accounts", "See the other errors that turn a routine move into a tax bill."],
-    sources: [SRC.p4484, SRC.chart, SRC.n2613],
+    sources: [SRC.p4484, SRC.chart],
   },
 
   {
@@ -304,7 +304,7 @@ export default [
 
 <div class="note">
   <b>Short version</b>
-  <p>If you have had the account for less than two years, the safe move is to leave it alone until the date passes.</p>
+  <p>If you have had the account for less than two years, leaving it alone until the date passes avoids the 25% extra tax.</p>
 </div>
 `,
     next: ["/rollovers/direct-vs-indirect/", "Read: Direct vs. indirect rollover", "When the two years are up, this is how to move it without a tax bill."],
@@ -388,26 +388,26 @@ export default [
 
 <h2>Two ways to move an IRA</h2>
 <table class="cmp">
-  <thead><tr><th></th><th>Transfer</th><th>60-day rollover</th></tr></thead>
+  <thead><tr><td></td><th>Transfer</th><th>60-day rollover</th></tr></thead>
   <tbody>
     <tr><td>How it works</td><td>One company sends the money to the other</td><td>You receive the money and redeposit it yourself</td></tr>
     <tr><td>Deadline</td><td>None</td><td><mark>60 days</mark></td></tr>
     <tr><td>How often</td><td>No limit</td><td><mark>Once in any 12 months</mark>, across all your IRAs</td></tr>
   </tbody>
 </table>
-<p>Use a transfer. Ask the new company to pull the money from the old one.</p>
+<p>A transfer avoids both limits. The new company can pull the money from the old one.</p>
 
 <h2>Traps specific to an old IRA</h2>
 <ul class="cons">
   <li><b>A second 60-day rollover inside 12 months.</b> It doesn't count as a rollover. It is a taxable withdrawal. See <a href="/rollovers/one-per-12-months/">the one-per-12-months rule</a>.</li>
-  <li><b>Missing the 60 days.</b> The whole amount becomes taxable. See <a href="/rollovers/60-day-rule/">the 60-day rule</a>.</li>
+  <li><b>Missing the 60 days.</b> The amount you did not redeposit in time becomes taxable. The IRS can excuse a late deposit in a few cases, such as a bank error or serious illness. See <a href="/rollovers/60-day-rule/">the 60-day rule</a>.</li>
   <li><b>Moving it into a product with a surrender period.</b> Some annuities charge a fee to leave during the first several years. An annuity inside an IRA also <a href="/annuities/inside-an-ira/">adds no extra tax deferral</a>.</li>
   <li><b>Losing track of it.</b> The Labor Department's lost-and-found database does not cover IRAs. Keep your own list.</li>
 </ul>
 
 <div class="note">
   <b>For reference</b>
-  <p>The most you can contribute to an IRA in 2026 is $7,500. Transfers and rollovers don't count against that limit.</p>
+  <p>In 2026 a person under 50 can contribute up to $7,500 to an IRA. People 50 or older can put in more. You can't put in more than you earned that year. Transfers and rollovers don't count against that limit.</p>
 </div>
 `,
     next: ["/rollovers/one-per-12-months/", "Read: One IRA-to-IRA rollover per 12 months", "Learn the rule that catches people who move an IRA by check."],
@@ -440,9 +440,9 @@ export default [
 </table>
 
 <h2>The 10-year rule</h2>
-<p>Most non-spouse beneficiaries must withdraw the entire balance by <mark>December 31 of the year that contains the 10th anniversary of the death</mark>.</p>
-<p>Whether you must also take money out every year along the way depends on the person who died. If they had not yet reached the age when yearly withdrawals are required, you can wait and take it all in year 10 if you choose. If they had already reached that age, you generally must take a withdrawal each year in years 1 to 9 as well, then empty the account in year 10.</p>
-<p>A few beneficiaries are exempt from the 10-year rule and can stretch withdrawals over their own life expectancy. The law calls them eligible designated beneficiaries. The group includes a surviving spouse, a minor child of the owner, and a person who is disabled or chronically ill.</p>
+<p>If the owner died in 2020 or later, most non-spouse beneficiaries must withdraw the entire balance by <mark>December 31 of the year that contains the 10th anniversary of the death</mark>. If the owner died before 2020, older rules apply and you can usually keep taking yearly withdrawals over your life expectancy. If the account was left to an estate and not to a person, a shorter 5-year rule can apply.</p>
+<p>Whether you must also take money out every year along the way depends on the person who died. It turns on their required beginning date. In 2026 that date is April 1 of the year after they turned 73. If they died before it, you can wait and take it all in year 10 if you choose. If they died on or after it, you generally must take a withdrawal each year in years 1 to 9 as well, then empty the account in year 10. An inherited Roth IRA has no yearly requirement. It only has to be empty by the end of year 10.</p>
+<p>A few beneficiaries are exempt from the 10-year rule and can stretch withdrawals over their own life expectancy. The law calls them eligible designated beneficiaries. The group is a surviving spouse, a minor child of the owner, a person who is disabled or chronically ill, and anyone not more than 10 years younger than the owner, such as a brother or sister. A minor child gets the stretch only until 21. Then the 10-year clock starts.</p>
 
 <h2>If the person was your spouse</h2>
 <p>You have more choices. You can treat the IRA as your own, or roll it into your own IRA, or keep it as an inherited IRA. Each choice changes when you must take money out. Decide before you move anything.</p>
@@ -452,11 +452,12 @@ export default [
   <li><b>Taking a check.</b> For a non-spouse beneficiary there is no 60-day fix. The full amount is taxable that year.</li>
   <li><b>Wrong title.</b> If the new account is opened in your name alone, the move counts as a withdrawal.</li>
   <li><b>Waiting until year 10.</b> Taking everything in one year can push much of it into a higher tax bracket. Spreading withdrawals across the 10 years often lowers the total tax.</li>
+  <li><b>The year-of-death withdrawal.</b> If the owner was required to take a withdrawal in the year they died and had not taken it, you must take it.</li>
   <li><b>Skipping a required yearly withdrawal.</b> The IRS charges an extra tax on amounts you were required to take and didn't.</li>
   <li><b>Putting it in a product you can't leave.</b> Anything with a surrender period longer than your remaining years works against the 10-year deadline.</li>
 </ul>
 `,
-    next: ["/rollovers/rmds/", "Read: RMDs can't be rolled over", "Learn how required withdrawals work, since they now apply to you."],
+    next: ["/rollovers/rmds/", "Read: RMDs can't be rolled over", "Learn how required withdrawals work, since they may now apply to you."],
     sources: [SRC.p590b, SRC.n2613, SRC.early],
   },
 
@@ -465,7 +466,7 @@ export default [
     title: "Pension lump sum: one check or a payment for life",
     nav: "Pension lump sum",
     description: "Your old employer offers a pension lump sum or a monthly payment for life. What each choice means, the tax rules, and why you can't undo it.",
-    lead: "A pension pays a set monthly amount for life. Some plans also offer to pay the whole value at once, called a lump sum. You pick one, and the choice is <mark>permanent</mark>.",
+    lead: "A pension pays a set monthly amount for life. Some plans also offer to pay the whole value at once, called a lump sum. You pick one, and once payment starts the choice is <mark>permanent</mark>. A few plans let you split it, part lump sum and part monthly.",
     body: `
 <h2>What happens when you leave</h2>
 <ul>
@@ -482,7 +483,7 @@ export default [
       <li>Income you can't outlive.</li>
       <li>You don't have to invest or manage anything.</li>
       <li>You can choose a form that keeps paying your spouse after you die. This is called a joint-and-survivor annuity.</li>
-      <li>Private pensions are insured by a federal agency, the PBGC, up to legal limits.</li>
+      <li>Most private-sector pensions are insured by a federal agency, the PBGC, up to legal limits. Government and church pensions are not.</li>
     </ul>
     <ul class="cons">
       <li>Most pensions don't rise with inflation.</li>
@@ -508,8 +509,9 @@ export default [
 <h2>Traps specific to a pension lump sum</h2>
 <ul class="cons">
   <li><b>You can't change your mind.</b> Once the lump sum is paid, the monthly pension is gone.</li>
+  <li><b>Taking the lump sum as cash.</b> It is taxed as income. Before 59&frac12; the 10% extra tax can apply, unless you left the job in or after the year you turned 55.</li>
   <li><b>A check made out to you.</b> The plan must hold back <mark>20%</mark> for federal tax, and you have 60 days to roll over the full amount. Ask for a <a href="/rollovers/direct-vs-indirect/">direct rollover</a>.</li>
-  <li><b>Your spouse has to agree.</b> If you are married, your spouse must consent in writing before you can give up the survivor payment. That includes taking a lump sum.</li>
+  <li><b>Your spouse has to agree.</b> In most private pensions, if you are married, your spouse must consent in writing before you can give up the survivor payment. That includes taking a lump sum over $7,000 under the 2026 rule.</li>
   <li><b>Interest rates move the offer.</b> Plans use interest rates to turn the monthly benefit into a lump sum. When rates are higher, the lump sum is smaller. The same pension can produce a different offer from one year to the next.</li>
   <li><b>Comparing the wrong numbers.</b> Ask the plan for the monthly amount at your retirement age and for each survivor option, next to the lump sum. Compare them with your health and other income in mind.</li>
   <li><b>Offers with a deadline.</b> A limited window is a reason to get the numbers quickly. It is not a reason to take the lump sum.</li>

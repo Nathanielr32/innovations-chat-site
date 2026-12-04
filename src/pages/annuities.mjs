@@ -6,7 +6,7 @@ const SRC = {
   finra: ["FINRA, Annuities", "https://www.finra.org/investors/investing/investment-products/annuities"],
   nolhga: ["NOLHGA, How state guaranty associations protect policyholders", "https://nolhga.com/policyholders/how-youre-protected/"],
   p575: ["IRS Publication 575, Pension and Annuity Income", "https://www.irs.gov/publications/p575"],
-  early: ["IRS, Exceptions to tax on early distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
   qlac: ["IRS, Instructions for Form 1098-Q, Qualifying Longevity Annuity Contract Information", "https://www.irs.gov/instructions/i1098q"],
   p590b: ["IRS Publication 590-B, Distributions from IRAs", "https://www.irs.gov/publications/p590b"],
 };

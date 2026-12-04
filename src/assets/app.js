@@ -35,12 +35,18 @@
       ? hits.slice(0, 12).map(function (h) { return '<a href="' + h[1].u + '"><b>' + h[1].t + "</b><span>" + h[1].d + "</span></a>"; }).join("")
       : '<p class="hint">Nothing found for that. Try fewer words, or the account name.</p>';
   }
-  function open(e) { if (e) e.preventDefault(); dlg.showModal(); input.focus(); load().then(run); }
+  function open(e) {
+    if (e) e.preventDefault();
+    if (!dlg.showModal) { location.href = "/#topics"; return; }
+    if (!dlg.open) dlg.showModal();
+    input.focus();
+    load().then(run).catch(function () { out.innerHTML = '<p class="hint">Search could not load. Check your connection, or use the list of topics on the home page.</p>'; });
+  }
   document.querySelectorAll("[data-search]").forEach(function (b) { b.addEventListener("click", open); });
   input.addEventListener("input", function () { if (idx) run(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName)) open(e);
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(document.activeElement.tagName)) open(e);
   });
 })();
 

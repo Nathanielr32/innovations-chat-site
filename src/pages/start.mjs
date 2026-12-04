@@ -5,7 +5,7 @@ const SRC = {
   roll: ["IRS, Rollovers of retirement plan and IRA distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"],
   n2613: ["IRS Notice 2026-13, Safe harbor explanations for eligible rollover distributions", "https://www.irs.gov/pub/irs-drop/n-26-13.pdf"],
   p560: ["IRS Publication 560, involuntary cash-out and automatic rollover rules", "https://www.irs.gov/pub/irs-pdf/p560.pdf"],
-  early: ["IRS, Exceptions to tax on early distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
   chart: ["IRS Rollover Chart", "https://www.irs.gov/pub/irs-tege/rollover_chart.pdf"],
   p575: ["IRS Publication 575, Pension and Annuity Income (plan loan offsets)", "https://www.irs.gov/publications/p575"],
 };
@@ -23,7 +23,7 @@ export default [
   <a class="opt" href="/just-left-a-job/leave-it/">
     <span class="opt-n">1</span>
     <span class="opt-t">Leave it where it is</span>
-    <span class="opt-d">No tax. No paperwork. Allowed if you have more than $7,000 in it.</span>
+    <span class="opt-d">No tax. No paperwork. Usually allowed if you have more than $7,000 in it.</span>
     <span class="tag ok">No tax</span>
   </a>
   <a class="opt" href="/just-left-a-job/roll-to-new-plan/">
@@ -53,7 +53,7 @@ export default [
 <div class="bands" role="img" aria-label="What a plan can do with a former employee's account, by balance. $1,000 or less: the plan can mail you a check. More than $1,000 up to $7,000: the plan can move it into an IRA it picks. More than $7,000: the plan needs your consent to move it.">
   <div class="band b1"><b>$1,000 or less</b><span>The plan can mail you a check.</span></div>
   <div class="band b2"><b>$1,000 to $7,000</b><span>The plan can move it into an IRA that it picks for you.</span></div>
-  <div class="band b3"><b>More than $7,000</b><span>The plan cannot move it without your consent.</span></div>
+  <div class="band b3"><b>More than $7,000</b><span>The plan usually cannot move it without your consent.</span></div>
 </div>
 <p class="small">Federal limits in effect for 2026. Plans are allowed to do this. Not every plan does. Your plan's rules are in a document called the summary plan description.</p>
 
@@ -63,9 +63,9 @@ export default [
 <h3>3. Whether you have a loan against it</h3>
 <p>Most plans want a 401(k) loan repaid soon after you leave. If you don't repay it, the unpaid amount is treated as a withdrawal. That means income tax, plus the 10% extra tax if you are under 59&frac12;. You can avoid the tax by putting the same amount into an IRA with your own money by your tax filing deadline for that year, including extensions.</p>
 
-<h2>What usually decides it</h2>
+<h2>What people often weigh</h2>
 <table class="cmp">
-  <thead><tr><th>If this is you</th><th>Look first at</th></tr></thead>
+  <thead><tr><th>Situation</th><th>Option to read about first</th></tr></thead>
   <tbody>
     <tr><td>Your new job has a plan with low fees, and it accepts rollovers</td><td><a href="/just-left-a-job/roll-to-new-plan/">Option 2</a></td></tr>
     <tr><td>You have no new plan, or you want more investment choices</td><td><a href="/just-left-a-job/roll-to-ira/">Option 3</a></td></tr>
@@ -74,7 +74,7 @@ export default [
     <tr><td>You need the cash to live on right now</td><td><a href="/just-left-a-job/cash-out/">Option 4</a>, and read the cost first</td></tr>
   </tbody>
 </table>
-<p>There is no federal deadline to choose if your balance is over $7,000. Taking a few weeks to decide costs nothing.</p>
+<p>In 2026 there is no federal deadline to choose if your vested balance is over $7,000 and you are under 62. Taking a few weeks to decide costs nothing.</p>
 `,
     next: ["/just-left-a-job/leave-it/", "Read Option 1: Leave it where it is", "Start with the option that takes no action, so you know what waiting costs."],
     sources: [SRC.term, SRC.n2613, SRC.p560, SRC.p575],
@@ -85,7 +85,7 @@ export default [
     title: "Option 1: Leave it where it is",
     nav: "1. Leave it",
     description: "You can leave a 401(k) with your old employer if the balance is over $7,000. What you keep, what you lose, and when it makes sense.",
-    lead: "If your balance is over $7,000, your old plan has to let you stay. The money keeps its investments and keeps growing tax-deferred. You just can't add to it.",
+    lead: "Under 2026 federal rules, if your vested balance is over $7,000, your old plan generally has to let you stay until age 62 or the plan's retirement age. Some plans don't count money you rolled in from another plan. A plan that shuts down pays everyone out. The money keeps its investments and keeps growing tax-deferred. You just can't add to it.",
     body: `
 <div class="pc">
   <div>
@@ -125,7 +125,7 @@ export default [
 
 <div class="note">
   <b>If your balance is $7,000 or less</b>
-  <p>The plan may not let you stay. It can send balances between $1,000 and $7,000 to an IRA it chooses. By rule that IRA holds a cash-type investment meant to protect the principal, so it earns little, and fees come out of it. Pick your own destination before the plan picks one for you.</p>
+  <p>The plan may not let you stay. It can send balances between $1,000 and $7,000 to an IRA it chooses. Under the Labor Department rule most plans follow, that IRA starts in a cash-type investment meant to protect the principal, so it earns little, and fees come out of it. You can pick your own destination before the plan picks one for you.</p>
 </div>
 `,
     next: ["/just-left-a-job/roll-to-new-plan/", "Read Option 2: Roll it into your new employer's plan", "See what changes when you combine the old account with the new one."],
@@ -158,7 +158,7 @@ export default [
       <li>You are limited to the new plan's investment menu.</li>
       <li>The new plan's fees may be higher than the old plan's. Small-company plans often cost more.</li>
       <li>Some plans make new hires wait before they can roll money in.</li>
-      <li>Once the money is in, you usually can't take it out again while you work there.</li>
+      <li>Once the money is in, the new plan's rules decide when you can take it out. Some plans let you withdraw rolled-in money at any time. Others don't. Ask first.</li>
     </ul>
   </div>
 </div>
@@ -208,11 +208,11 @@ export default [
   <div>
     <h2>What's bad</h2>
     <ul class="cons">
-      <li>You lose the Rule of 55. From an IRA, the 10% extra tax applies until 59&frac12;, with few exceptions.</li>
+      <li>You lose the Rule of 55. From an IRA, the 10% extra tax applies until 59&frac12; unless you fit a listed exception, such as disability, a first home or college costs.</li>
       <li>No loans. IRAs don't allow them.</li>
       <li>Creditor protection outside of bankruptcy depends on your state.</li>
       <li>You make every investment decision, and you may pay more for funds than a large plan pays.</li>
-      <li>An IRA is where most sales pitches happen. Once money is in an IRA, it can be moved into products that pay the seller a commission.</li>
+      <li>IRAs are a common target for sales pitches. Once money is in an IRA, it can be moved into products that pay the seller a commission.</li>
     </ul>
   </div>
 </div>
@@ -236,7 +236,7 @@ export default [
 
 <div class="note warn">
   <b>If the check is made out to you</b>
-  <p>That is not a direct rollover. The plan must hold back 20% for federal tax, and you have 60 days to deposit the full amount into an IRA, including the 20% you never received. Miss either part and it becomes a taxable withdrawal.</p>
+  <p>That is not a direct rollover. The plan must hold back 20% for federal tax, and you have 60 days to deposit the full amount into an IRA, including the 20% you never received. Any part you don't deposit within 60 days is a taxable withdrawal. If you deposit the check but not the 20%, the 20% is taxed. The IRS can excuse a late deposit in a few cases, such as a bank error or serious illness.</p>
 </div>
 
 <div class="note">
@@ -263,11 +263,11 @@ export default [
     <div class="seg s-tax" style="flex:2"><b>$2,000</b></div>
   </div>
   <ul class="legend">
-    <li><i class="k s-keep"></i><b>$7,000</b> left for you, before any state income tax</li>
+    <li><i class="k s-keep"></i><b>$7,000</b> left for you, before any state income tax and before any more federal tax you owe at filing</li>
     <li><i class="k s-pen"></i><b>$1,000</b> extra tax of 10%, owed when you file, if you are under 59&frac12;</li>
     <li><i class="k s-tax"></i><b>$2,000</b> held back by the plan for federal income tax. The law sets this at 20%.</li>
   </ul>
-  <figcaption>Based on the IRS's own $10,000 example. Federal rules in effect for 2026.</figcaption>
+  <figcaption>The $10,000 and the $2,000 held back come from an IRS example. The 10% extra tax and the $7,000 are this site's math. Federal rules in effect for 2026.</figcaption>
 </figure>
 
 <p>The 20% is a down payment, not the final bill. The whole $10,000 is added to your income for the year and taxed at your rate. If your rate is above 20%, you owe more when you file. If it is below 20%, you get some back. Most states tax it too.</p>
@@ -282,9 +282,9 @@ export default [
 <h2>When the 10% extra tax does not apply</h2>
 <ul>
   <li>You are 59&frac12; or older.</li>
-  <li>You left this job in the year you turned 55 or later. This is the Rule of 55. For public safety workers the age is 50.</li>
-  <li>The account is a governmental 457(b). Those plans have no 10% extra tax at any age.</li>
-  <li>A few other cases, such as total disability.</li>
+  <li>You left this job in the year you turned 55 or later. This is the Rule of 55. For police, firefighters and similar public safety workers in a government plan, and for private-sector firefighters, the age is 50, or any age with 25 years of service in the plan.</li>
+  <li>The account is a governmental 457(b). Money you and your employer put into that plan has no 10% extra tax at any age. Money you rolled into it from a 401(k), 403(b) or IRA still does.</li>
+  <li>Other listed cases, such as total disability, terminal illness, or a birth or adoption.</li>
 </ul>
 <p>Income tax still applies in every one of these cases.</p>
 
@@ -293,7 +293,7 @@ export default [
 
 <div class="note">
   <b>Already took the check?</b>
-  <p>You have 60 days from the day you received it to put the money into an IRA and undo the tax. To undo all of it, you have to deposit the full amount, including the 20% that was withheld, using your own money. You get the withheld part back as a refund when you file.</p>
+  <p>You have 60 days from the day you received it to put the money into an IRA and undo the tax. To undo all of it, you have to deposit the full amount, including the 20% that was withheld, using your own money. The 20% that was withheld counts as tax you already paid for the year. It lowers what you owe or adds to your refund when you file.</p>
 </div>
 `,
     next: ["/just-left-a-job/", "Go back to the four options", "Compare this cost with the three options that are not taxed."],

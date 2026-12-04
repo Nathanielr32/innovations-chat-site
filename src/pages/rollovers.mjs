@@ -7,7 +7,8 @@ const SRC = {
   p560: ["IRS Publication 560, involuntary cash-out and automatic rollover rules", "https://www.irs.gov/pub/irs-pdf/p560.pdf"],
   p575: ["IRS Publication 575, Pension and Annuity Income", "https://www.irs.gov/publications/p575"],
   p590b: ["IRS Publication 590-B, Distributions from IRAs", "https://www.irs.gov/publications/p590b"],
-  early: ["IRS, Exceptions to tax on early distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  p590a: ["IRS Publication 590-A, Contributions to IRAs (rollover rules)", "https://www.irs.gov/publications/p590a"],
+  early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
   chart: ["IRS Rollover Chart", "https://www.irs.gov/pub/irs-tege/rollover_chart.pdf"],
   rp2046: ["IRS Revenue Procedure 2020-46, self-certification for a late rollover", "https://www.irs.gov/pub/irs-drop/rp-20-46.pdf"],
   rmd: ["IRS, Required minimum distributions FAQs", "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs"],
@@ -15,7 +16,6 @@ const SRC = {
   gfund: ["TSP, G Fund", "https://www.tsp.gov/g-fund/"],
   tspbk08: ["TSP, Summary of the Thrift Savings Plan (moving money into the TSP)", "https://www.tsp.gov/publications/tspbk08.pdf"],
   tspw: ["TSP, Withdrawals in retirement", "https://www.tsp.gov/withdrawals-in-retirement/"],
-  tspbk26: ["TSP, Tax rules about TSP payments", "https://www.tsp.gov/publications/tspbk26.pdf"],
   dol: ["Department of Labor, Retirement Savings Lost and Found Database", "https://lostandfound.dol.gov/"],
 };
 
@@ -25,7 +25,7 @@ export default [
     title: "Direct vs. indirect rollover",
     nav: "Direct vs. indirect",
     description: "A direct rollover sends the money straight to the new account with nothing withheld. An indirect rollover pays you first, with 20% held back and a 60-day clock.",
-    lead: "There are two ways to move retirement money. In a direct rollover the money goes from the old account to the new one and never passes through you. In an indirect rollover it is paid to you first. The first way is safe. The second has two traps.",
+    lead: "There are two ways to move retirement money. In a direct rollover the money goes from the old account to the new one and never passes through you. In an indirect rollover it is paid to you first. The first way has no withholding and no deadline. The second has two traps.",
     body: `
 <h2>Direct rollover</h2>
 <div class="flow" role="img" aria-label="Direct rollover: the old plan sends the money to the new account. It never passes through you. Nothing is withheld.">
@@ -34,7 +34,7 @@ export default [
   <div class="flow-box">New plan or IRA</div>
 </div>
 <p>The old plan sends the money to the new plan or IRA. Sometimes it mails you a check instead. If the check is made out to the new company "FBO" you, which means "for the benefit of", it still counts as direct. You forward it.</p>
-<p><mark>Nothing is withheld</mark> and nothing is taxed.</p>
+<p><mark>Nothing is withheld.</mark> Nothing is taxed when pre-tax money goes to a traditional IRA or a new plan. Moving pre-tax money into a Roth IRA is taxed.</p>
 
 <h2>Indirect rollover</h2>
 <p>The plan pays you. The check has your name on it, or the money lands in your bank account. Two things follow.</p>
@@ -45,7 +45,7 @@ export default [
 <p>Whatever you don't deposit in time is a withdrawal. It is taxed as income, and the 10% extra tax can apply if you are under 59&frac12;.</p>
 
 <table class="cmp">
-  <thead><tr><th></th><th>Direct</th><th>Indirect</th></tr></thead>
+  <thead><tr><td></td><th>Direct</th><th>Indirect</th></tr></thead>
   <tbody>
     <tr><td>Who the check is made out to</td><td>The new company</td><td>You</td></tr>
     <tr><td>Tax held back by an employer plan</td><td>None</td><td>20%</td></tr>
@@ -91,9 +91,9 @@ export default [
 <table class="cmp">
   <thead><tr><th>What you deposit in 60 days</th><th>What happens</th></tr></thead>
   <tbody>
-    <tr><td>$10,000, using $2,000 of your own</td><td>No tax. The $2,000 held back comes to you as a refund when you file.</td></tr>
+    <tr><td>$10,000, using $2,000 of your own</td><td>No tax on the rollover. The $2,000 held back counts as tax you already paid when you file. You get it back if you owe nothing else.</td></tr>
     <tr><td>$8,000</td><td>The missing $2,000 is taxed as income. If you are under 59&frac12;, the 10% extra tax can apply to it too.</td></tr>
-    <tr><td>Nothing</td><td>All $10,000 is a taxable withdrawal.</td></tr>
+    <tr><td>Nothing</td><td>All $10,000 is a taxable withdrawal. The 10% extra tax can apply if you are under 59&frac12;.</td></tr>
   </tbody>
 </table>
 
@@ -106,7 +106,7 @@ export default [
 </div>
 `,
     next: ["/rollovers/60-day-rule/", "Read: The 60-day rule", "The other half of the trap is the deadline."],
-    sources: [SRC.roll, SRC.n2613, SRC.p560],
+    sources: [SRC.roll, SRC.n2613, SRC.p575],
   },
 
   {
@@ -120,7 +120,7 @@ export default [
 <ul>
   <li>It starts the day you <mark>receive</mark> the money, not the day the check was written.</li>
   <li>It is <mark>60 days</mark>, not two months.</li>
-  <li>The deposit has to be in the new account by day 60. Mailing it on day 60 is not enough.</li>
+  <li>The deposit has to be in the new account by day 60. Don't count on the postmark.</li>
 </ul>
 <p>Whatever is not deposited in time is taxed as income for that year. If you are under 59&frac12;, the 10% extra tax can apply as well.</p>
 
@@ -134,11 +134,11 @@ export default [
   <li>The post office made an error.</li>
   <li>The money was sent to a state unclaimed property fund.</li>
 </ul>
-<p>You have to make the deposit as soon as the reason no longer stops you. The IRS can still review it later. "I forgot" is not on the list.</p>
+<p>You have to make the deposit as soon as the reason no longer stops you. Within 30 days counts. You can't use the letter if the IRS already said no. The IRS can still review it later. "I forgot" is not on the list.</p>
 
 <div class="note">
   <b>Loan balances get more time</b>
-  <p>If you left a job with an unpaid 401(k) loan, the plan usually subtracts it from your balance. That amount counts as paid to you. You have until your tax filing deadline for that year, including extensions, to deposit the same amount into an IRA with your own money.</p>
+  <p>If you left a job with an unpaid 401(k) loan, the plan usually subtracts it from your balance. That amount counts as paid to you. You have until your tax filing deadline for that year, including extensions, to deposit the same amount into an IRA with your own money. This longer deadline applies when the loan is subtracted because you left the job or the plan ended.</p>
 </div>
 
 <h2>How to never deal with this rule</h2>
@@ -179,7 +179,7 @@ export default [
 <p>When you move an IRA from one company to another, ask the new company to request a <mark>direct transfer</mark>. The money goes company to company. That is not a rollover under this rule, and you can do it as often as you like.</p>
 `,
     next: ["/rollovers/rmds/", "Read: RMDs can't be rolled over", "One more kind of payment that can't go back in."],
-    sources: [SRC.roll, SRC.chart, SRC.p590b],
+    sources: [SRC.roll, SRC.chart, SRC.p590a],
   },
 
   {
@@ -190,7 +190,7 @@ export default [
     lead: "An RMD is a required minimum distribution. It is the amount the law makes you take out of pre-tax retirement accounts each year once you reach a certain age. That money has to come out and be taxed. It can't be moved into another retirement account.",
     body: `
 <h2>Who this affects</h2>
-<p>RMDs generally start with the year you reach <mark>age 73</mark>. If you are younger than that and the account is your own, this rule doesn't touch you yet. Two groups need to know it now:</p>
+<p>In 2026, RMDs start with the year you reach <mark>age 73</mark>. For people born in 1960 or later, the age is 75. If you are younger than that and the account is your own, this rule doesn't touch you yet. Two groups need to know it now:</p>
 <ul>
   <li>People 73 or older who are moving an account.</li>
   <li>People with an <a href="/accounts/inherited-ira/">inherited IRA</a>, who can owe RMDs at any age.</li>
@@ -212,11 +212,11 @@ export default [
 
 <div class="note">
   <b>Still working past 73?</b>
-  <p>Many employer plans let you wait on RMDs from that employer's plan until you retire. IRAs don't have that option. Rolling a current plan into an IRA can start RMDs sooner.</p>
+  <p>Many employer plans let you wait on RMDs from that employer's plan until you retire. This does not apply if you own more than 5% of the company. IRAs don't have that option. Rolling a current plan into an IRA can start RMDs sooner.</p>
 </div>
 `,
     next: ["/rollovers/rule-of-55/", "Read: The Rule of 55", "A rule that lets some people take money early without the 10% extra tax."],
-    sources: [SRC.rmd, SRC.p590b, SRC.p560],
+    sources: [SRC.rmd, SRC.p590b, SRC.n2613],
   },
 
   {
@@ -232,24 +232,24 @@ export default [
   <li>The money is in the plan of the employer you just left.</li>
   <li>The plan lets former employees take withdrawals. Some only allow the whole balance at once.</li>
 </ul>
-<p>For public safety workers, such as police, firefighters and some federal officers, the age is <mark>50</mark>.</p>
+<p>For public safety workers in a government plan, such as police, firefighters, corrections officers and some federal officers, the test is <mark>age 50</mark> or 25 years of service in the plan, whichever comes first. Private-sector firefighters get the same rule.</p>
 <p>Income tax still applies. The rule only removes the extra 10%.</p>
 
 <h2>Where it does not work</h2>
 <ul class="cons">
-  <li><b>IRAs.</b> The rule doesn't exist for IRAs. Once plan money is rolled into an IRA, the 10% applies again until <mark>59&frac12;</mark>.</li>
+  <li><b>IRAs.</b> The rule doesn't exist for IRAs. Once plan money is rolled into an IRA, the 10% applies again until <mark>59&frac12;</mark>, unless another exception fits.</li>
   <li><b>Plans from earlier jobs.</b> A 401(k) from a job you left at 48 doesn't qualify, even if you are 56 now.</li>
   <li><b>Leaving too early.</b> If you left at 54 and turned 55 the next year, the rule doesn't apply to that plan.</li>
 </ul>
 
 <h2>An example</h2>
-<p>You are 56 and just left a job. You have $200,000 in that employer's 401(k) and may need some of it before 59&frac12;. If you leave it in the plan, you can take withdrawals with income tax only. If you roll all of it into an IRA, every withdrawal before 59&frac12; costs the extra 10%. The balance here is only an example.</p>
+<p>You are 56 and just left a job. You have $200,000 in that employer's 401(k) and may need some of it before 59&frac12;. If you leave it in the plan, you can take withdrawals with income tax only. If you roll all of it into an IRA, a withdrawal before 59&frac12; costs the extra 10% unless another exception fits. The balance here is only an example.</p>
 
 <h2>How to keep the option open</h2>
 <ol class="steps">
   <li>Ask the plan whether former employees can take partial withdrawals.</li>
-  <li>Leave in the plan what you may need before 59&frac12;. You can roll the rest to an IRA.</li>
-  <li>If you are still working and have older 401(k)s, you can roll them into your current plan. If you later leave that job at 55 or older, the rule covers the combined balance.</li>
+  <li>One choice is to leave in the plan what you may need before 59&frac12; and roll the rest to an IRA.</li>
+  <li>If you are still working and have older 401(k)s, your current plan may accept them as a roll-in. If you later leave that job in or after the year you turn 55, the rule is generally read to cover the combined balance. Ask the plan.</li>
 </ol>
 `,
     next: ["/rollovers/nua/", "Read: Company stock and NUA", "Another plan-only tax break that a rollover can erase."],
@@ -265,7 +265,7 @@ export default [
     body: `
 <h2>How it works</h2>
 <ol class="steps">
-  <li>After you leave, you take your <mark>whole balance</mark> out of the plan within one tax year. This is called a lump-sum distribution.</li>
+  <li>After you leave the job or reach 59&frac12;, you take your <mark>whole balance</mark> out within one calendar year. That means every plan of the same kind at that employer. This is called a lump-sum distribution.</li>
   <li>The company stock is moved as shares, not sold, into a regular taxable brokerage account.</li>
   <li>The rest of the account can be rolled into an IRA as usual.</li>
 </ol>
@@ -307,7 +307,7 @@ export default [
     body: `
 <h2>What the G Fund is</h2>
 <p>The G Fund holds U.S. Treasury securities issued only to the TSP. The government guarantees the principal and the interest. Its value does not go down. Only the interest rate changes.</p>
-<p>The TSP's own description: it earns interest similar to long-term government securities with <mark>no risk of loss of principal</mark>. Its one stated risk is inflation. Over time it may not grow as fast as prices rise.</p>
+<p>The TSP says payment of principal and interest is guaranteed by the U.S. government, with <mark>no risk to principal</mark>. Its one stated risk is inflation. Over time it may not grow as fast as prices rise.</p>
 
 <h2>Why you can't get it back</h2>
 <p>An IRA can hold bond funds and money market funds. It can't hold the G Fund. And the TSP has this rule: you can roll money into the TSP only if you have an open account with a balance. Once you take a total distribution, your balance is <mark>$0</mark> and the account is closed to new money.</p>
@@ -350,7 +350,7 @@ export default [
   <thead><tr><th>Where the money sits</th><th>Withdrawal before 59&frac12;</th></tr></thead>
   <tbody>
     <tr><td>Governmental 457(b), money you saved there</td><td>No 10% extra tax</td></tr>
-    <tr><td>Rolled from the 457(b) into an IRA or 401(k)</td><td>10% extra tax applies</td></tr>
+    <tr><td>Rolled from the 457(b) into an IRA or 401(k)</td><td>10% extra tax applies, unless another exception fits</td></tr>
     <tr><td>Rolled into the 457(b) from a 401(k), 403(b) or IRA</td><td>10% extra tax still applies to that part</td></tr>
   </tbody>
 </table>
@@ -362,7 +362,7 @@ export default [
 <h2>Before you roll a 457(b)</h2>
 <ul>
   <li>Ask yourself whether you might need any of this money before 59&frac12;.</li>
-  <li>If yes, leave that much in the 457(b). You can roll over the rest.</li>
+  <li>If yes, one choice is to leave that much in the 457(b) and roll over the rest.</li>
   <li>Confirm the plan is governmental. A 457(b) from a hospital or charity follows different rules. See <a href="/accounts/457b-non-governmental/">non-governmental 457(b)</a>.</li>
 </ul>
 `,
@@ -383,7 +383,7 @@ export default [
   <tbody>
     <tr><td><mark>$1,000 or less</mark></td><td>Mail you a check, usually with 20% held back for federal tax</td></tr>
     <tr><td>More than $1,000, up to <mark>$7,000</mark></td><td>Roll it into an IRA that the plan picks, in your name</td></tr>
-    <tr><td>More than $7,000</td><td>Nothing without your consent</td></tr>
+    <tr><td>More than $7,000</td><td>Usually nothing without your consent. Two exceptions: a plan may leave out money you rolled in when it counts the $7,000, and the rule stops at age 62 or the plan's retirement age.</td></tr>
   </tbody>
 </table>
 <p class="small">Federal limits in effect for 2026. The top limit rose from $5,000 to $7,000 in 2024. Plans may do this. Not every plan does. The plan has to send you a notice first.</p>

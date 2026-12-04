@@ -7,7 +7,7 @@ const SRC = {
   naicB: ["NAIC Life Insurance (A) Committee materials, sample indexed universal life illustration (asset charge, loans, lapse)", "https://content.naic.org/sites/default/files/call_materials/CEJ%20Lincoln%20Max%20Income%20illustration%20att1.pdf"],
   p525: ["IRS Publication 525, Taxable and Nontaxable Income (life insurance proceeds)", "https://www.irs.gov/publications/p525"],
   roll: ["IRS, Rollovers of retirement plan and IRA distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions"],
-  early: ["IRS, Exceptions to tax on early distributions", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
+  early: ["IRS, Exceptions to tax on early distributions (the IRS now marks this page as archived)", "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"],
   given: ["Cap range and the $100,000 flat-year illustration: figures supplied by the site author, 2026", ""],
 };
 
@@ -215,7 +215,7 @@ export default [
 
 <h2>What changes when a policy is a MEC</h2>
 <table class="cmp">
-  <thead><tr><th></th><th>Not a MEC</th><th>MEC</th></tr></thead>
+  <thead><tr><td></td><th>Not a MEC</th><th>MEC</th></tr></thead>
   <tbody>
     <tr><td>Loans</td><td>Not taxed while the policy is in force</td><td>Taxed as income, up to the gain in the policy</td></tr>
     <tr><td>Withdrawals</td><td>Your premiums come out first, untaxed</td><td>Gain comes out first, taxed</td></tr>

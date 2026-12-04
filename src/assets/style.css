@@ -91,9 +91,9 @@ b,strong{font-weight:700;color:var(--ink)}
 
 /* tables */
 .cmp{width:100%;border-collapse:separate;border-spacing:0;margin:1.2rem 0 1.6rem;font-size:1rem;line-height:1.45;background:var(--s1);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-.cmp th{text-align:left;font:700 .76rem var(--t);letter-spacing:.05em;text-transform:uppercase;color:var(--hi);padding:.85rem .9rem;border-bottom:1px solid var(--rule);vertical-align:bottom;background:var(--s2)}
+.cmp th,.cmp td{overflow-wrap:anywhere}@media(max-width:24rem){.cmp{font-size:.92rem}.cmp th,.cmp td{padding-left:.55rem!important;padding-right:.55rem!important}}.cmp th{text-align:left;font:700 .76rem var(--t);letter-spacing:.05em;text-transform:uppercase;color:var(--hi);padding:.85rem .9rem;border-bottom:1px solid var(--rule);vertical-align:bottom;background:var(--s2)}
 .cmp td{padding:.85rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top;color:#dedad0}
-.cmp tr:last-child td{border-bottom:0}
+.cmp tbody tr:last-child td{border-bottom:0}.cmp thead td{background:var(--s2);border-bottom:1px solid var(--rule)}
 .cmp td:first-child{font-weight:600;color:var(--ink)}
 
 /* pros and cons */
@@ -153,7 +153,7 @@ b,strong{font-weight:700;color:var(--ink)}
 
 /* sources */
 .meta{margin:3rem 0 0;font:400 .88rem/1.55 var(--t);color:var(--soft)}
-.meta summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.meta summary{cursor:pointer;font-weight:700;color:var(--ink);padding:.3rem 0}
 .meta ul{margin:.6rem 0 1rem}
 .meta a{color:var(--soft)}.meta a:hover{color:var(--hi)}
 .meta p{margin:.6rem 0 0}
@@ -234,7 +234,7 @@ b,strong{font-weight:700;color:var(--ink)}
 .home+.foot{margin-top:0;border-top:0}
 .foot p{max-width:40rem}
 .foot nav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:1.2rem 0}
-.foot a{color:var(--ink)}
+.foot a{color:var(--ink)}.foot nav a{display:inline-block;padding:.3rem 0;min-height:1.5rem}
 
 /* search */
 dialog#search{width:min(40rem,100%);max-width:100%;max-height:100dvh;height:100dvh;margin:0 auto;border:0;padding:0;background:var(--s1);color:var(--ink)}

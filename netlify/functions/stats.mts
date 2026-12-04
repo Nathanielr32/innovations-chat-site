@@ -1,13 +1,18 @@
 // Private stats page. Opens only with the key saved in the STATS_KEY environment variable.
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
+import { timingSafeEqual } from "node:crypto";
+import { sections } from "../../src/site.mjs";
+
+const PAGES = new Set(["/", "/contact/", ...sections.flatMap((s) => s.pages.map(([slug]) => `/${slug}/`))]);
+const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
 export default async (req: Request) => {
   const key = Netlify.env.get("STATS_KEY");
   const url = new URL(req.url);
-  if (!key || url.searchParams.get("key") !== key) return new Response("Not found", { status: 404 });
+  if (!key || !same(url.searchParams.get("key") || "", key)) return new Response("Not found", { status: 404 });
   const days = Math.min(Math.max(parseInt(url.searchParams.get("days") || "30", 10) || 30, 1), 90);
   const store = getStore("hits");
   const names: string[] = [];
@@ -23,6 +28,7 @@ export default async (req: Request) => {
       const parts = b.key.split("/");
       if (parts.length !== 4) continue; // skip malformed early test keys
       const t = parts[1], page = parts[2].replace(/~/g, "/");
+      if (!PAGES.has(page)) continue; // skip counts for addresses that are not pages
       byDay[d][t] = (byDay[d][t] || 0) + 1;
       total[t] = (total[t] || 0) + 1;
       (byPage[page] ||= {})[t] = (byPage[page][t] || 0) + 1;

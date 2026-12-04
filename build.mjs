@@ -41,6 +41,13 @@ function shell({ title, description, slug, main, ask = "your own account" }) {
 ${canonical}
 <meta property="og:title" content="${esc(text(title))}">
 <meta property="og:description" content="${esc(text(description))}">
+<meta property="og:type" content="${slug === "" ? "website" : "article"}">
+<meta property="og:site_name" content="${esc(site.name)}">${site.url ? `
+<meta property="og:url" content="${site.url}${url(slug)}">
+<meta property="og:image" content="${site.url}/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">` : ""}
 ${site.indexable ? "" : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#06110d">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -60,7 +67,8 @@ ${main}
 </main>
 <footer class="foot"><div class="wrap">
   <p>Written by ${site.author} of ${site.agency}. I am a licensed insurance agent. If you buy life insurance or an annuity through me, the insurance company pays me a commission. Nothing else on this site earns me money.</p>
-  <p>Rules and numbers were last checked in ${site.checked}. Tax rules have exceptions. Check your own numbers with a tax professional before you move money.</p>
+  <p>This site is general education. It is not tax, legal or investment advice, and it does not recommend any product for you. Rules and numbers were last checked in ${site.checked}. Tax rules have exceptions. Check your own numbers with a tax professional before you move money.</p>
+  <p>${site.name} is not connected to or endorsed by any employer, retirement plan, the Thrift Savings Plan, the IRS or any government agency.</p>
   <p>This site counts page views without cookies. It does not record who you are.</p>
   <nav><a href="/">Home</a><a href="/just-left-a-job/">I just left a job</a><a href="/#topics">All topics</a><a href="/contact/">Contact ${first}</a></nav>
 </div></footer>
@@ -95,6 +103,7 @@ ${pathNav || "<span></span>"}
 <p class="crumbs"><a href="/">Home</a> / ${sec.title}<span>Page ${pos} of ${sec.pages.length}. ${mins} minute read.</span></p>
 <h1>${p.title}</h1>
 <p class="lead">${p.lead}</p>
+${p.dated === false ? "" : `<p class="small">Rules and dollar amounts on this page are the ones in effect for 2026, unless another date is shown.</p>`}
 ${p.body}
 <a class="next" href="${nh}"><small>Next</small><b>${nt}</b><span>${nd}</span></a>
 <div class="meta">
@@ -110,7 +119,7 @@ ${p.body}
 function dots(n) {
   let c = "";
   for (let i = 0; i < 100; i++) c += `<circle class="${i < n ? "on" : "off"}" cx="${(i % 10) * 10 + 5}" cy="${Math.floor(i / 10) * 10 + 5}" r="3.6"/>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true">${c}</svg>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${n} of 100 dots filled.">${c}</svg>`;
 }
 
 function home() {
@@ -129,7 +138,7 @@ function home() {
 <ul class="pick">${sit}</ul>
 </div></section>
 
-<div class="mq" aria-hidden="true"><div>${"<span>$2.13 trillion left behind</span><i></i><span>31.9 million accounts</span><i></i><span>$66,691 in the average one</span><i></i>".repeat(3)}</div></div>
+<div class="mq" aria-hidden="true"><div>${"<span>$2.13 trillion left behind, 2025 estimate</span><i></i><span>31.9 million accounts</span><i></i><span>$66,691 in the average one</span><i></i>".repeat(3)}</div></div>
 
 <section class="sec"><div class="wrap">
 <h2>See what cashing out costs</h2>
@@ -141,39 +150,39 @@ function home() {
       <label><input type="radio" name="ca" value="u" checked><span>Under 59&frac12;</span></label>
       <label><input type="radio" name="ca" value="o"><span>59&frac12; or older</span></label>
     </fieldset>
-    <p class="small" id="cn">Starts at $66,691, the average forgotten 401(k). Type your own number.</p>
+    <p class="small" id="cn">Starts at $66,691. That is one company's 2025 estimate of the average 401(k) left at an old job. Most are smaller. Type your own number.</p>
   </div>
   <div class="calc-out" aria-live="polite">
     <div class="row">
-      <p class="rl"><span>If you cash it out</span><b data-o="keep">$46,684</b></p>
+      <p class="rl"><span>If you cash it out, about</span><b data-o="keep">$46,684</b></p>
       <div class="stack"><div class="seg s-keep" data-s="keep" style="flex:70"></div><div class="seg s-pen" data-s="pen" style="flex:10"></div><div class="seg s-tax" data-s="tax" style="flex:20"></div></div>
       <ul class="legend">
-        <li><i class="k s-keep"></i><b data-o="keep2">$46,684</b> left for you, before any state income tax</li>
+        <li><i class="k s-keep"></i><b data-o="keep2">$46,684</b> left after the 20% held back and the 10% extra tax. Your final federal bill can be higher or lower. State tax is not counted.</li>
         <li data-r="pen"><i class="k s-pen"></i><b data-o="pen">$6,669</b> extra tax of 10%, owed when you file</li>
         <li><i class="k s-tax"></i><b data-o="tax">$13,338</b> held back by the plan for federal income tax</li>
       </ul>
     </div>
     <div class="row">
-      <p class="rl"><span>If you roll it over</span><b data-o="all">$66,691</b></p>
+      <p class="rl"><span>If you leave it or roll it over</span><b data-o="all">$66,691</b></p>
       <div class="stack thin"><div class="seg s-keep" style="flex:1"></div></div>
-      <ul class="legend"><li><i class="k s-keep"></i><b>$0</b> in tax. All of it stays invested.</li></ul>
+      <ul class="legend"><li><i class="k s-keep"></i><b>$0</b> in tax when pre-tax money stays put or goes to a traditional IRA or a new plan. All of it stays in a retirement account.</li></ul>
     </div>
   </div>
 </div>
 <p class="small">Federal rules in effect for 2026. The 20% is a down payment, not the final bill. Your income tax depends on your bracket. Some people under 59&frac12; owe no extra tax. <a href="/just-left-a-job/cash-out/">See the exceptions</a>.</p>
 
-<h2>Most people leave money behind</h2>
+<h2>A lot of money gets left behind</h2>
 <div class="nums">
-  <div><b><i data-n="2.13" data-p="$" data-d="2">$2.13</i> <small>trillion</small></b><span>sits in forgotten 401(k) accounts</span></div>
-  <div><b><i data-n="31.9" data-d="1">31.9</i> <small>million</small></b><span>accounts have been left behind</span></div>
+  <div><b><i data-n="2.13" data-p="$" data-d="2">$2.13</i> <small>trillion</small></b><span>sits in 401(k) accounts left at old jobs</span></div>
+  <div><b><i data-n="31.9" data-d="1">31.9</i> <small>million</small></b><span>accounts left behind at old jobs</span></div>
   <div><b><i data-n="66691" data-p="$">$66,691</i></b><span>is the average balance in one of them</span></div>
 </div>
-<p class="small">Industry estimate, July 2025. Capitalize and the Center for Retirement Research.</p>
+<p class="small">Estimate by Capitalize, a rollover company, as of July 2025, with input from the Center for Retirement Research at Boston College. It counts every 401(k) left at a former employer, not only lost ones.</p>
 <div class="dots">
-  <figure role="img" aria-label="34 of 100 dots filled.">${dots(34)}<figcaption><b>34%</b><span>of people say they may have lost track of money from an old job</span></figcaption></figure>
-  <figure role="img" aria-label="50 of 100 dots filled.">${dots(50)}<figcaption><b>50%</b><span>of Gen Z say the same</span></figcaption></figure>
+  <figure>${dots(34)}<figcaption><b>34%</b><span>of U.S. adults say they may have lost track of retirement savings from an old job</span></figcaption></figure>
+  <figure>${dots(50)}<figcaption><b>50%</b><span>of Gen Z say the same</span></figcaption></figure>
 </div>
-<p class="small">Empower survey, 2026.</p>
+<p class="small">Empower online survey of U.S. adults, July and August 2026.</p>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -227,7 +236,7 @@ write("404.html", shell({ title: "Page not found", description: "Page not found.
 
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
 await bundle({ entryPoints: ["src/assets/hero3d.js"], bundle: true, minify: true, format: "esm", target: "es2020", outfile: path.join(out, "assets/hero3d.js"), logLevel: "warning" });
-for (const f of ["app.js", "archivo.woff2", "bebas.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
+for (const f of ["app.js", "archivo.woff2", "bebas.woff2", "share.png"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
 write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#e2bd6b"/><rect x="7" y="18" width="18" height="7" fill="#0a1410"/></svg>`);
 
 write("search-index.json", JSON.stringify(pages.map((p) => ({
@@ -235,7 +244,16 @@ write("search-index.json", JSON.stringify(pages.map((p) => ({
   h: [...p.body.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/g)].map((m) => text(m[1])).join(" "),
   x: text(p.lead + " " + p.body),
 }))));
-write("_headers", "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n");
+write("_headers", `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`);
 if (site.url) write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", "contact", ...pages.map((p) => p.slug)].map((s) => `<url><loc>${site.url}${url(s)}</loc></url>`).join("")}</urlset>`);
 
 // ---- checks
