@@ -321,3 +321,16 @@ body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opac
 .mq span:nth-of-type(3n+1){color:var(--hi);-webkit-text-stroke:0}
 .mq i{flex:none;width:.22em;height:.22em;background:var(--hi);border-radius:50%}
 @media(prefers-reduced-motion:reduce){.w>span{animation:none;transform:none}.js .rv{opacity:1;transform:none}}
+
+/* hypothetical indexed annuity tool */
+.pct{display:flex;align-items:baseline;gap:.3rem;border-bottom:2px solid var(--rule);margin-bottom:1.3rem;max-width:9rem}
+.pct input{flex:1;min-width:0;width:100%;background:none;border:0;color:var(--ink);font:400 2.2rem/1.1 var(--d);padding:0}.pct input:focus{outline:0}.pct:focus-within{border-color:var(--hi)}
+.pct span{font:400 1.8rem/1 var(--d);color:var(--hi)}
+.fia .rl.sm{font-weight:500;color:var(--body);margin-bottom:.35rem}.fia .rl.sm b{font-size:1.7rem;color:var(--ink)}
+.fia svg{display:block;width:100%;height:auto}.fia svg text{font:500 12px var(--t);fill:var(--soft)}.fia .ax{stroke:var(--rule)}
+.fia path{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.fia .l-mid{stroke:var(--hi);stroke-width:4}.fia .l-hi{stroke:#b98a1e;stroke-dasharray:7 6}.fia .l-lo{stroke:var(--soft);stroke-dasharray:2 6}
+.fia .key{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.6rem 0 0;font:500 .9rem var(--t);color:var(--body)}
+.fia .key span::before{content:"";display:inline-block;width:1.4rem;margin-right:.45rem;vertical-align:middle;border-top:3px solid var(--hi)}
+.fia .key .k-hi::before{border-top:3px dashed #b98a1e}.fia .key .k-lo::before{border-top:3px dotted var(--soft)}
+.fia .rl:first-child{display:block}.fia .rl:first-child b{display:block;margin-top:.5rem}.fia .rl b{white-space:nowrap}
+.cmp.tight th,.cmp.tight td{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}@media(max-width:26rem){.cmp.tight{font-size:.9rem}.cmp.tight th,.cmp.tight td{padding-left:.5rem!important;padding-right:.5rem!important}}
