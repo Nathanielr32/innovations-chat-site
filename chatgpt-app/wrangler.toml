@@ -1,0 +1,12 @@
+name = "old-401k-options-check"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Leads go through the burial-cost-check worker, which already holds the GHL token.
+[[services]]
+binding = "BURIAL"
+service = "burial-cost-check"
+
+[vars]
+AGENCY_PHONE = "(575) 545-3012"
+# After OpenAI shows the domain challenge, add it with: npx wrangler@4 secret put OPENAI_CHALLENGE

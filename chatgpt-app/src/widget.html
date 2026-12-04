@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old 401(k) Options Check</title>
+<style>
+:root{--bg:#fff;--panel:#f5f7f4;--ink:#111a16;--muted:#56625c;--line:#dfe5e0;--green:#0f5c3f;--gold:#b8912a;--gold-ink:#7a5d12;--accent-bg:#0f5c3f;--accent-ink:#fff;--warn:#8a3b12;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1411;--panel:#14201b;--ink:#eef3f0;--muted:#9fb0a7;--line:#263a31;--green:#4fb488;--gold:#d4ad3f;--gold-ink:#e7c76a;--accent-bg:#d4ad3f;--accent-ink:#0d1411;--warn:#f0a070}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,"Segoe UI",Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{padding:18px;max-width:580px}header{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.mark{position:relative;width:22px;height:34px;background:var(--green);border-radius:3px;flex:none}
+.mark::after{content:"";position:absolute;left:0;bottom:0;width:10px;height:10px;background:var(--gold);border-radius:2px 0 3px 0}
+h1{font-size:17px;margin:0}.sub{color:var(--muted);font-size:13px;margin:1px 0 0}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.money{position:relative}.money span{position:absolute;left:12px;top:10px;color:var(--muted)}.money input{padding-left:24px}
+.go{margin-top:14px;width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;background:var(--accent-bg);color:var(--accent-ink);cursor:pointer}
+.go:disabled{opacity:.6}.ghost{background:none;border:0;color:var(--gold-ink);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
+.big{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.big p{margin:0;color:var(--muted);font-size:13px}.big b{display:block;font-size:28px;margin:2px 0}.big small{color:var(--muted);font-size:13px}
+.opt{border-top:1px solid var(--line);padding:10px 0}.opt:first-child{border-top:0}.opt h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.opt h3 em{font-style:normal;color:var(--green);white-space:nowrap}.opt h3 em.cost{color:var(--warn)}.opt p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+a{color:var(--gold-ink)}.notes{font-size:13px;color:var(--muted);margin:10px 0 0;padding-left:18px}.notes li{margin:4px 0}
+.cta{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:14px}.cta h2{font-size:15px;margin:0 0 4px}.cta p.lead{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.consent{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.err{color:var(--warn);font-size:13px;margin-top:6px}.hidden{display:none}.disc{font-size:11.5px;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="mark" aria-hidden="true"></div><div><h1>Old 401(k) Options Check</h1><p class="sub">Your four choices with an old retirement account, in dollars.</p></div></header>
+<section id="form">
+  <label class="f">Kind of account</label>
+  <div class="pills" data-g="acct"><button data-v="401k" aria-pressed="true">401(k)</button><button data-v="403b">403(b)</button><button data-v="tsp">TSP</button><button data-v="457b">Gov't 457(b)</button><button data-v="ira">IRA</button></div>
+  <label class="f" for="bal">About how much is in it</label>
+  <div class="money"><span>$</span><input id="bal" inputmode="numeric" value="66,691" aria-label="Balance"></div>
+  <label class="f">Your age when you left the job</label>
+  <div class="pills" data-g="age"><button data-v="under_55" aria-pressed="true">Under 55</button><button data-v="55_to_59">55 to 59&frac12;</button><button data-v="59_plus">59&frac12; or older</button></div>
+  <button class="go" id="go">Show my four choices</button>
+</section>
+<section id="result" class="hidden">
+  <div class="big"><p>If you cash it out, you keep about</p><b id="keep"></b><small id="keepWhy"></small></div>
+  <div id="opts"></div>
+  <ul class="notes" id="notes"></ul>
+  <p class="disc"><a href="#" id="acctLink">Read the full guide for your account</a> &middot; <button class="ghost" id="again">Change my answers</button></p>
+  <div class="cta" id="cta">
+    <h2>Want a second set of eyes on it?</h2>
+    <p class="lead">Nate Ruiz, a licensed agent, will go over your numbers with you at no cost.</p>
+    <div class="two"><input id="fn" placeholder="First name" autocomplete="given-name"><input id="ph" placeholder="Mobile number" inputmode="tel" autocomplete="tel"></div>
+    <label class="f">Best time to call</label>
+    <div class="pills" data-g="when"><button data-v="morning" aria-pressed="true">Morning</button><button data-v="afternoon">Afternoon</button><button data-v="evening">Evening</button></div>
+    <button class="go" id="send">Go over my numbers with Nate</button>
+    <p class="err hidden" id="ctaErr"></p>
+    <p class="consent">By tapping, you agree Innovations Financial may call or text you at this number about your retirement account and insurance options, including by automated means. Consent is not a condition of purchase. Reply STOP to opt out. Only your first name, phone number, best time to call, account type, age range and balance range are sent.</p>
+  </div>
+  <div class="cta hidden" id="done"><h2>Got it.</h2><p class="lead">Nate will call you <span id="dWhen"></span> from a 575 number so you know it's him.</p></div>
+  <p class="disc">General federal rules for education, not tax advice. State tax is not counted. Check your own numbers with a tax professional before you move money.</p>
+</section>
+</div>
+<script>
+(function(){
+/*ENGINE*/
+const oa = window.openai;
+const $ = (s) => document.querySelector(s);
+let current = null;
+function pick(g){const b=document.querySelector('[data-g="'+g+'"] [aria-pressed="true"]');return b?b.dataset.v:null}
+function setPick(g,v){document.querySelectorAll('[data-g="'+g+'"] button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
+document.querySelectorAll(".pills button").forEach(b=>b.addEventListener("click",()=>setPick(b.parentElement.dataset.g,b.dataset.v)));
+const bal=$("#bal");bal.addEventListener("input",()=>{const n=bal.value.replace(/\D/g,"");bal.value=n?Number(n).toLocaleString("en-US"):""});
+function open(href){try{if(oa&&oa.openExternal){oa.openExternal({href});return}}catch(e){}window.open(href,"_blank","noopener")}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function render(r){
+  if(!r||!r.ok)return;current=r;
+  $("#keep").textContent=money(r.cashOutKeep);
+  $("#keepWhy").textContent="of "+money(r.balance)+". "+money(r.heldBack)+" is held back for income tax"+(r.extraTax?" and "+money(r.extraTax)+" goes to the 10% extra tax.":". "+r.penaltyWhy.charAt(0).toUpperCase()+r.penaltyWhy.slice(1)+".");
+  $("#opts").innerHTML="";
+  r.options.forEach(o=>{const d=document.createElement("div");d.className="opt";
+    const h=document.createElement("h3");const t=document.createElement("span");t.textContent=o.title;const e=document.createElement("em");
+    if(o.id==="cash"){e.className="cost";e.textContent="you keep "+money(o.now)}else{e.textContent="$0 tax"}
+    h.append(t,e);const p=document.createElement("p");p.textContent=o.detail+" ";const a=document.createElement("a");a.href=o.link;a.textContent="How it works";a.addEventListener("click",ev=>{ev.preventDefault();open(o.link)});p.append(a);d.append(h,p);$("#opts").append(d)});
+  $("#notes").innerHTML="";(r.notes||[]).forEach(n=>{const li=document.createElement("li");li.textContent=n.replace(/ See https:\S+$/,"");const m=n.match(/https:\S+$/);if(m){const a=document.createElement("a");a.href=m[0];a.textContent=" Read more";a.addEventListener("click",ev=>{ev.preventDefault();open(m[0])});li.append(a)}$("#notes").append(li)});
+  $("#acctLink").onclick=(ev)=>{ev.preventDefault();open(r.accountPage)};
+  $("#form").classList.add("hidden");$("#result").classList.remove("hidden");
+  try{oa&&oa.setWidgetState&&oa.setWidgetState({r})}catch(e){}
+}
+function read(){return {accountType:pick("acct"),balance:Number(bal.value.replace(/\D/g,""))||0,ageBand:pick("age")}}
+function prefill(i){if(!i)return;if(i.accountType)setPick("acct",i.accountType);if(i.ageBand)setPick("age",i.ageBand);if(i.balance)bal.value=Number(i.balance).toLocaleString("en-US")}
+$("#go").addEventListener("click",()=>render(compareOptions(read())));
+$("#again").addEventListener("click",()=>{$("#result").classList.add("hidden");$("#form").classList.remove("hidden")});
+$("#send").addEventListener("click",async()=>{
+  const fn=$("#fn").value.trim(),ph=$("#ph").value.replace(/\D/g,""),err=$("#ctaErr");
+  if(!fn||ph.length<10){err.textContent="First name and a 10 digit phone number, please.";err.classList.remove("hidden");return}
+  err.classList.add("hidden");const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";
+  const s=current?{accountType:current.accountType,ageBand:current.ageBand,balanceBand:current.balanceBand}:null;
+  try{if(oa&&oa.callTool)await oa.callTool("request_numbers_review",{firstName:fn,phone:ph,bestTime:pick("when"),summary:s});else throw new Error("no bridge");
+    $("#cta").classList.add("hidden");$("#dWhen").textContent="this "+(pick("when")||"morning");$("#done").classList.remove("hidden");
+  }catch(e){err.textContent="That didn't go through. Call {{PHONE}} and Nate will take care of you.";err.classList.remove("hidden");btn.disabled=false;btn.textContent="Go over my numbers with Nate"}
+});
+function boot(){const out=oa&&oa.toolOutput,inp=oa&&oa.toolInput,ws=oa&&oa.widgetState;prefill(inp);
+  if(out&&out.ok){prefill(out);render(out)}else if(ws&&ws.r&&ws.r.ok){prefill(ws.r);render(ws.r)}}
+boot();window.addEventListener("openai:set_globals",boot);
+})();
+</script>
+</body>
+</html>
