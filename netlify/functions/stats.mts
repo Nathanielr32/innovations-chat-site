@@ -20,8 +20,9 @@ export default async (req: Request) => {
   lists.forEach((l, i) => {
     const d = names[i]; byDay[d] = {};
     for (const b of l.blobs) {
-      const [, t, p] = b.key.split("/");
-      const page = decodeURIComponent(p || "");
+      const parts = b.key.split("/");
+      if (parts.length !== 4) continue; // skip malformed early test keys
+      const t = parts[1], page = parts[2].replace(/~/g, "/");
       byDay[d][t] = (byDay[d][t] || 0) + 1;
       total[t] = (total[t] || 0) + 1;
       (byPage[page] ||= {})[t] = (byPage[page][t] || 0) + 1;

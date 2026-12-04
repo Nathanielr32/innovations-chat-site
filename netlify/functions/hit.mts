@@ -12,7 +12,7 @@ export default async (req: Request) => {
   if (!TYPES.has(t) || !/^\/[a-z0-9\-\/]{0,80}$/.test(p)) return new Response(null, { status: 400 });
   const day = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
   const id = crypto.randomUUID().slice(0, 12);
-  await getStore("hits").set(`${day}/${t}/${encodeURIComponent(p)}/${id}`, "1");
+  await getStore("hits").set(`${day}/${t}/${p.replace(/\//g, "~")}/${id}`, "1");
   return new Response(null, { status: 204 });
 };
 
