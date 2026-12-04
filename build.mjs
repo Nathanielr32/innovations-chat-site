@@ -208,7 +208,7 @@ function contact() {
   const list = [
     smsNumber && [`sms:${smsNumber}`, `Text ${first}`],
     bookingUrl && [bookingUrl, `Book a call with ${first}`],
-    formUrl && [formUrl, "Send a message online"],
+    formUrl && [formUrl, "Leave your name and number"],
   ].filter(Boolean);
   const buttons = list.map(([h, t], i) => `<a class="btn${i ? " alt" : ""}" href="${h}" rel="noopener">${t}</a>`).join("");
   return shell({
