@@ -3,9 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { site, sections, situations } from "./src/site.mjs";
-import start from "./src/pages/start.mjs";
-
-const pages = [...start];
+const pages = [];
+for (const f of fs.readdirSync("src/pages").filter((f) => f.endsWith(".mjs")).sort())
+  pages.push(...(await import(`./src/pages/${f}`)).default);
 const bySlug = new Map(pages.map((p) => [p.slug, p]));
 const sectionOf = (slug) => sections.find((s) => s.pages.some(([x]) => x === slug));
 const url = (slug) => (slug ? `/${slug}/` : "/");
@@ -29,9 +29,11 @@ function shell({ title, description, slug, main }) {
 ${canonical}
 <meta property="og:title" content="${esc(text(title))}">
 <meta property="og:description" content="${esc(text(description))}">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12151a" media="(prefers-color-scheme: dark)">
+${site.indexable ? "" : '<meta name="robots" content="noindex">'}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1630" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 </head>
@@ -42,7 +44,7 @@ ${canonical}
   <a class="tl" href="/#topics">Topics</a>
   <button type="button" data-search aria-label="Search this site">${ICON}<span>Search</span></button>
 </div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap${slug === "" ? " home" : ""}">
 ${main}
 </main>
 <footer class="foot"><div class="wrap">
@@ -51,7 +53,7 @@ ${main}
   <nav><a href="/">Home</a><a href="/just-left-a-job/">I just left a job</a><a href="/#topics">All topics</a><a href="/contact/">Contact ${first}</a></nav>
 </div></footer>
 <aside class="ask" aria-label="Contact"><div class="in">
-  <p><b>Question about your own account?</b><span>Ask ${first}. No cost.</span></p>
+  <p>Question about your own account?<span>Ask ${first}. It costs nothing.</span></p>
   <a href="/contact/">Message ${first}</a>
 </div></aside>
 <dialog id="search" aria-label="Search">
@@ -78,74 +80,64 @@ function article(p) {
 <p class="lead">${p.lead}</p>
 ${pathNav}
 ${p.body}
-<a class="next" href="${nh}"><small>Next step</small><b>${nt}</b><span>${nd}</span></a>
+<a class="next" href="${nh}"><small>Next</small><b>${nt}</b><span>${nd}</span></a>
 <div class="meta">
   <details><summary>Sources for this page</summary>
-  <ul>${p.sources.map(([t, h]) => `<li><a href="${h}" rel="noopener">${t}</a></li>`).join("")}</ul></details>
+  <ul>${p.sources.map(([t, h]) => h ? `<li><a href="${h}" rel="noopener">${t}</a></li>` : `<li>${t}</li>`).join("")}</ul></details>
   <p>Checked ${site.checked}. Written by ${site.author}, ${site.agency}.</p>
 </div>
 </article>`,
   });
 }
 
+function dots(n) {
+  let c = "";
+  for (let i = 0; i < 100; i++) c += `<circle class="${i < n ? "on" : "off"}" cx="${(i % 10) * 10 + 5}" cy="${Math.floor(i / 10) * 10 + 5}" r="3.6"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${c}</svg>`;
+}
+
 function home() {
-  const sit = situations.map(([t, d, slug]) => bySlug.has(slug)
-    ? `<li><a href="${url(slug)}"><b>${t}</b><span>${d}</span></a></li>`
-    : `<li><div><b>${t}</b><span>${d}</span><i>Coming next</i></div></li>`).join("");
-  const toc = sections.map((s) => `<div><h3>${s.title}</h3><ul>${s.pages.map(([slug, t]) => bySlug.has(slug)
-    ? `<li><a href="${url(slug)}">${t}</a></li>` : `<li class="soon">${t}</li>`).join("")}</ul></div>`).join("");
+  const sit = situations.filter(([, , slug]) => bySlug.has(slug)).map(([t, d, slug]) =>
+    `<li><a href="${url(slug)}"><b>${t}</b><span>${d}</span></a></li>`).join("");
+  const toc = sections.map((s) => `<div><h3>${s.title}</h3><ul>${s.pages.filter(([slug]) => bySlug.has(slug)).map(([slug, t]) =>
+    `<li><a href="${url(slug)}">${t}</a></li>`).join("")}</ul></div>`).join("");
   return shell({
     title: site.name, description: "Plain answers for people who changed jobs and left a 401(k), TSP, 403(b), 457(b), IRA or pension behind. Find your situation and see your options.", slug: "",
-    main: `<section class="hero">
-<h1>What to do with a retirement account from a job you left</h1>
-<p>Plain answers about old 401(k)s, TSPs, 403(b)s, 457(b)s, IRAs and pension lump sums. Pick your situation.</p>
-<button type="button" class="searchbtn" data-search>${ICON}<span>Search. Try "TSP" or "cash out"</span></button>
-</section>
+    main: `<h1 class="say">I left a job and I still have</h1>
+<ul class="pick">${sit}</ul>
+<button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button>
 
-<section aria-labelledby="sit-h">
-<h2 id="sit-h" class="eyebrow" style="margin-top:2.5rem">Find your situation</h2>
-<ul class="sit">${sit}</ul>
-</section>
-
-<section aria-labelledby="lost-h">
-<h2 id="lost-h" class="eyebrow">Money left behind at old jobs</h2>
-<p class="big">$2.13 trillion</p>
-<p>That is the estimated total sitting in 401(k) accounts that people left behind when they changed jobs.</p>
-<div class="duo">
-  <div><b>31.9 million</b><span>forgotten accounts</span></div>
-  <div><b>$66,691</b><span>average balance</span></div>
-</div>
+<h2>Most people leave money behind</h2>
+<p class="claim">About <mark>$2.13 trillion</mark> sits in <mark>31.9 million</mark> forgotten 401(k) accounts. The average one holds <mark>$66,691</mark>.</p>
 <p class="small">Industry estimate, July 2025. Capitalize and the Center for Retirement Research.</p>
-
-<div class="bars" role="img" aria-label="Share of people who say they may have lost track of money from an old job. All adults surveyed: 34 percent. Gen Z: 50 percent.">
-  <div><div class="bar-l"><span>People who say they may have lost track of money from an old job</span><b>34%</b></div><div class="bar"><i style="width:34%"></i></div></div>
-  <div><div class="bar-l"><span>Gen Z</span><b>50%</b></div><div class="bar"><i style="width:50%"></i></div></div>
+<div class="dots">
+  <figure role="img" aria-label="34 of 100 dots filled.">${dots(34)}<figcaption><b>34%</b><span>of people say they may have lost track of money from an old job</span></figcaption></figure>
+  <figure role="img" aria-label="50 of 100 dots filled.">${dots(50)}<figcaption><b>50%</b><span>of Gen Z say the same</span></figcaption></figure>
 </div>
 <p class="small">Empower survey, 2026.</p>
-</section>
 
-<section id="topics" aria-labelledby="top-h">
-<h2 id="top-h" class="eyebrow">Everything on this site</h2>
+<h2 id="topics">Everything on this site</h2>
 <div class="toc">${toc}</div>
-</section>
 
 <a class="next" href="/just-left-a-job/"><small>Not sure where to begin?</small><b>Start with the four options</b><span>Every old account comes down to the same four choices. Five minutes to read.</span></a>`,
   });
 }
 
 function contact() {
-  const { formUrl, smsNumber } = site.contact;
-  const buttons = [
-    smsNumber && `<a class="btn" href="sms:${smsNumber}">Text ${first}</a>`,
-    formUrl && `<a class="btn${smsNumber ? " alt" : ""}" href="${formUrl}" rel="noopener">Send a message online</a>`,
-  ].filter(Boolean).join("");
+  const { bookingUrl, formUrl, smsNumber } = site.contact;
+  const list = [
+    smsNumber && [`sms:${smsNumber}`, `Text ${first}`],
+    bookingUrl && [bookingUrl, `Book a call with ${first}`],
+    formUrl && [formUrl, "Send a message online"],
+  ].filter(Boolean);
+  const buttons = list.map(([h, t], i) => `<a class="btn${i ? " alt" : ""}" href="${h}" rel="noopener">${t}</a>`).join("");
   return shell({
     title: `Message ${first}`, description: `Ask ${site.author} of ${site.agency} a question about your old retirement account.`, slug: "contact",
     main: `<article>
 <p class="crumbs"><a href="/">Home</a> / Contact</p>
 <h1>Message ${first}</h1>
 <p class="lead">Tell me what kind of account you have and what you are trying to decide. I'll answer your question. There is no cost and nothing to sign up for.</p>
-<div class="who">${buttons || `<div class="todo"><b>Preview only.</b> The contact link is not connected yet. Add the GoHighLevel link or the mobile number in <code>src/site.mjs</code> and this box becomes the buttons.</div>`}</div>
+<div class="who">${buttons}</div>
 <h2>Who you are messaging</h2>
 <p>I'm ${site.author}. I own ${site.agency}, a life insurance agency, and I am a licensed insurance agent.</p>
 <p>If you buy a life insurance policy or an annuity through me, the insurance company pays me a commission. Leaving your money where it is, or rolling it into a new employer's plan, pays me nothing. Most of this site is about those choices, because most people with an old account need those answers first.</p>
@@ -170,11 +162,11 @@ write("index.html", home());
 write("contact/index.html", contact());
 for (const p of pages) write(`${p.slug}/index.html`, article(p));
 write("404.html", shell({ title: "Page not found", description: "Page not found.", slug: "404",
-  main: `<article><h1>That page isn't here</h1><p class="lead">The link may be old. Search, or start from the home page.</p><a class="next" href="/"><small>Next step</small><b>Go to the home page</b><span>Find your situation in one tap.</span></a></article>` }));
+  main: `<article><h1>That page isn't here</h1><p class="lead">The link may be old. Search, or start from the home page.</p><a class="next" href="/"><small>Next</small><b>Go to the home page</b><span>Find your situation in one tap.</span></a></article>` }));
 
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
-for (const f of ["app.js", "newsreader.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
-write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b5d4b"/><path d="M9 16h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+for (const f of ["app.js", "newsreader.woff2", "bricolage.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
+write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14213d"/><rect x="6" y="17" width="20" height="8" fill="#ffe04a"/></svg>`);
 
 write("search-index.json", JSON.stringify(pages.map((p) => ({
   u: url(p.slug), t: text(p.title), d: text(p.description),
@@ -197,4 +189,4 @@ for (const f of all) {
 }
 const planned = sections.flatMap((s) => s.pages).length;
 console.log(`Built ${all.length} HTML files. ${pages.length} of ${planned} lessons written. ${problems} problems.`);
-if (!site.contact.formUrl && !site.contact.smsNumber) console.warn("Contact link not set in src/site.mjs.");
+

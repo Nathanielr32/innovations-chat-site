@@ -259,7 +259,7 @@ export default [
 <figure class="fig">
   <div class="stack" role="img" aria-label="A $10,000 cash-out before age 59 and a half. $2,000 is withheld for federal income tax. $1,000 is owed as a 10% extra tax at filing. $7,000 is left, before state tax.">
     <div class="seg s-keep" style="flex:7"><b>$7,000</b><span>left</span></div>
-    <div class="seg s-pen" style="flex:1"><b>$1,000</b></div>
+    <div class="seg s-pen" style="flex:1"></div>
     <div class="seg s-tax" style="flex:2"><b>$2,000</b></div>
   </div>
   <ul class="legend">

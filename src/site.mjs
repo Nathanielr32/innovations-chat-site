@@ -13,10 +13,15 @@ export const site = {
   // The date the rules and numbers on the site were last checked.
   checked: "December 2026",
 
+  // Keep false until you are ready for Google to list the site.
+  indexable: false,
+
   contact: {
-    // Paste the GoHighLevel form or calendar link here. Leave "" until you have it.
+    // Booking page, pulled from the connected Calendly account.
+    bookingUrl: "https://calendly.com/nate-ruiz-1991",
+    // Optional: GoHighLevel form link. When set, it shows as a second button.
     formUrl: "",
-    // Mobile number for the "Text me" button, digits only with country code, like "+15551234567".
+    // Optional: mobile number for a "Text me" button, like "+15551234567".
     smsNumber: "",
   },
 };
@@ -103,15 +108,15 @@ export const sections = [
   },
 ];
 
-// Home page: one click to your situation.
+// Home page: finish the sentence "I left a job and I still have ..."
 export const situations = [
-  ["I just left a job", "The four things you can do with the old account", "just-left-a-job"],
-  ["I have a TSP", "Federal employees and service members", "accounts/tsp"],
-  ["I'm a teacher or nonprofit worker with a 403(b)", "Schools, hospitals, churches, charities", "accounts/403b"],
-  ["I worked for a state, county or city", "Governmental 457(b) plans", "accounts/457b-governmental"],
-  ["I have an old IRA", "Including SEP and SIMPLE IRAs from small employers", "accounts/old-ira"],
-  ["I was offered a pension lump sum", "One check now, or a monthly payment for life", "accounts/pension-lump-sum"],
-  ["I inherited an IRA", "The rules are different from your own IRA", "accounts/inherited-ira"],
-  ["I think I lost track of an account", "How to find money from an old job", "find-lost-accounts"],
-  ["Someone suggested an IUL or an annuity", "What they are, what they cost, what they can't do", "iul"],
+  ["a 401(k)", "Start here. The four things you can do with it.", "just-left-a-job"],
+  ["a TSP", "Federal employees and service members", "accounts/tsp"],
+  ["a 403(b)", "Teachers, hospital and nonprofit workers", "accounts/403b"],
+  ["a 457(b)", "State, county and city workers", "accounts/457b-governmental"],
+  ["an old IRA", "Including SEP and SIMPLE IRAs from small employers", "accounts/old-ira"],
+  ["a pension offer", "One check now, or a payment every month for life", "accounts/pension-lump-sum"],
+  ["an inherited IRA", "The rules are not the same as for your own", "accounts/inherited-ira"],
+  ["an account I can't find", "How to track down money from an old job", "find-lost-accounts"],
+  ["a pitch for an IUL or annuity", "What they are, what they cost, what they can't do", "iul"],
 ];
