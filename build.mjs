@@ -30,21 +30,20 @@ ${canonical}
 <meta property="og:title" content="${esc(text(title))}">
 <meta property="og:description" content="${esc(text(description))}">
 ${site.indexable ? "" : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1630" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#080706">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">${site.name}</a>
+  <a class="brand" href="/"><i></i><b>${site.name}</b><span>by ${site.agency}</span></a>
   <a class="tl" href="/#topics">Topics</a>
   <button type="button" data-search aria-label="Search this site">${ICON}<span>Search</span></button>
 </div></header>
-<main id="main" class="wrap${slug === "" ? " home" : ""}">
+<main id="main" class="${slug === "" ? "home" : "wrap"}">
 ${main}
 </main>
 <footer class="foot"><div class="wrap">
@@ -69,22 +68,24 @@ function article(p) {
   const sec = sectionOf(p.slug);
   const sibs = sec.pages.filter(([s]) => bySlug.has(s));
   const pathNav = sibs.length > 1
-    ? `<nav class="path" aria-label="${sec.title}">${sibs.map(([s]) => `<a href="${url(s)}"${s === p.slug ? ' aria-current="page"' : ""}>${bySlug.get(s).nav}</a>`).join("")}</nav>`
+    ? `<nav class="path" aria-label="${sec.title}"><p>${sec.title}</p>${sibs.map(([s]) => `<a href="${url(s)}"${s === p.slug ? ' aria-current="page"' : ""}>${bySlug.get(s).nav}</a>`).join("")}</nav>`
     : "";
   const [nh, nt, nd] = p.next;
   return shell({
     title: p.title, description: p.description, slug: p.slug,
-    main: `<article>
+    main: `<article class="lay">
+${pathNav || "<span></span>"}
+<div class="col">
 <p class="crumbs"><a href="/">Home</a> / ${sec.title}</p>
 <h1>${p.title}</h1>
 <p class="lead">${p.lead}</p>
-${pathNav}
 ${p.body}
 <a class="next" href="${nh}"><small>Next</small><b>${nt}</b><span>${nd}</span></a>
 <div class="meta">
   <details><summary>Sources for this page</summary>
   <ul>${p.sources.map(([t, h]) => h ? `<li><a href="${h}" rel="noopener">${t}</a></li>` : `<li>${t}</li>`).join("")}</ul></details>
   <p>Checked ${site.checked}. Written by ${site.author}, ${site.agency}.</p>
+</div>
 </div>
 </article>`,
   });
@@ -99,27 +100,38 @@ function dots(n) {
 function home() {
   const sit = situations.filter(([, , slug]) => bySlug.has(slug)).map(([t, d, slug]) =>
     `<li><a href="${url(slug)}"><b>${t}</b><span>${d}</span></a></li>`).join("");
-  const toc = sections.map((s) => `<div><h3>${s.title}</h3><ul>${s.pages.filter(([slug]) => bySlug.has(slug)).map(([slug, t]) =>
-    `<li><a href="${url(slug)}">${t}</a></li>`).join("")}</ul></div>`).join("");
+  const toc = sections.map((s) => { const ps = s.pages.filter(([slug]) => bySlug.has(slug)); return `<div><h3>${s.title}<small>${ps.length} ${ps.length === 1 ? "page" : "pages"}</small></h3><ul>${ps.map(([slug, t]) =>
+    `<li><a href="${url(slug)}">${t}</a></li>`).join("")}</ul></div>`; }).join("");
   return shell({
     title: site.name, description: "Plain answers for people who changed jobs and left a 401(k), TSP, 403(b), 457(b), IRA or pension behind. Find your situation and see your options.", slug: "",
-    main: `<h1 class="say">I left a job and I still have</h1>
+    main: `<section class="hero"><div class="wrap">
+<p class="kick">A plain guide to retirement money from an old job</p>
+<div class="hh"><h1 class="say">I left a job and I <em>still have</em></h1>
+<div><p class="sub">Pick what you have. Each one opens a short page on what you can do with it and what it costs.</p>
+<button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button></div></div>
 <ul class="pick">${sit}</ul>
-<button type="button" class="searchbtn" data-search>${ICON}<span>Or search. Try "cash out" or "60 days"</span></button>
+</div></section>
 
+<section class="sec"><div class="wrap">
 <h2>Most people leave money behind</h2>
-<p class="claim">About <mark>$2.13 trillion</mark> sits in <mark>31.9 million</mark> forgotten 401(k) accounts. The average one holds <mark>$66,691</mark>.</p>
+<div class="nums">
+  <div><b>$2.13 <small>trillion</small></b><span>sits in forgotten 401(k) accounts</span></div>
+  <div><b>31.9 <small>million</small></b><span>accounts have been left behind</span></div>
+  <div><b>$66,691</b><span>is the average balance in one of them</span></div>
+</div>
 <p class="small">Industry estimate, July 2025. Capitalize and the Center for Retirement Research.</p>
 <div class="dots">
   <figure role="img" aria-label="34 of 100 dots filled.">${dots(34)}<figcaption><b>34%</b><span>of people say they may have lost track of money from an old job</span></figcaption></figure>
   <figure role="img" aria-label="50 of 100 dots filled.">${dots(50)}<figcaption><b>50%</b><span>of Gen Z say the same</span></figcaption></figure>
 </div>
 <p class="small">Empower survey, 2026.</p>
+</div></section>
 
+<section class="sec alt"><div class="wrap">
 <h2 id="topics">Everything on this site</h2>
 <div class="toc">${toc}</div>
-
-<a class="next" href="/just-left-a-job/"><small>Not sure where to begin?</small><b>Start with the four options</b><span>Every old account comes down to the same four choices. Five minutes to read.</span></a>`,
+<a class="next" href="/just-left-a-job/"><small>Not sure where to begin?</small><b>Start with the four options</b><span>Every old account comes down to the same four choices. Five minutes to read.</span></a>
+</div></section>`,
   });
 }
 
@@ -133,7 +145,7 @@ function contact() {
   const buttons = list.map(([h, t], i) => `<a class="btn${i ? " alt" : ""}" href="${h}" rel="noopener">${t}</a>`).join("");
   return shell({
     title: `Message ${first}`, description: `Ask ${site.author} of ${site.agency} a question about your old retirement account.`, slug: "contact",
-    main: `<article>
+    main: `<article class="lay"><span></span><div class="col">
 <p class="crumbs"><a href="/">Home</a> / Contact</p>
 <h1>Message ${first}</h1>
 <p class="lead">Tell me what kind of account you have and what you are trying to decide. I'll answer your question. There is no cost and nothing to sign up for.</p>
@@ -149,7 +161,7 @@ function contact() {
 </ul>
 <p>Don't send account numbers or your Social Security number.</p>
 <a class="next" href="/just-left-a-job/"><small>Prefer to read first?</small><b>Start with the four options</b><span>Most questions are answered there.</span></a>
-</article>`,
+</div></article>`,
   });
 }
 
@@ -162,11 +174,11 @@ write("index.html", home());
 write("contact/index.html", contact());
 for (const p of pages) write(`${p.slug}/index.html`, article(p));
 write("404.html", shell({ title: "Page not found", description: "Page not found.", slug: "404",
-  main: `<article><h1>That page isn't here</h1><p class="lead">The link may be old. Search, or start from the home page.</p><a class="next" href="/"><small>Next</small><b>Go to the home page</b><span>Find your situation in one tap.</span></a></article>` }));
+  main: `<article class="lay"><span></span><div class="col"><h1>That page isn't here</h1><p class="lead">The link may be old. Search, or start from the home page.</p><a class="next" href="/"><small>Next</small><b>Go to the home page</b><span>Find your situation in one tap.</span></a></div></article>` }));
 
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
-for (const f of ["app.js", "newsreader.woff2", "bricolage.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
-write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14213d"/><rect x="6" y="17" width="20" height="8" fill="#ffe04a"/></svg>`);
+for (const f of ["app.js", "archivo.woff2", "bebas.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
+write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffdb15"/><rect x="7" y="18" width="18" height="7" fill="#0b0805"/></svg>`);
 
 write("search-index.json", JSON.stringify(pages.map((p) => ({
   u: url(p.slug), t: text(p.title), d: text(p.description),
