@@ -1,4 +1,4 @@
-# Ad plan draft: Old Account Guide
+# Ad plan draft: Still Yours
 
 Draft for review. Nothing here has been launched and no money has been spent.
 

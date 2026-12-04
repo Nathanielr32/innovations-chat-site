@@ -33,8 +33,8 @@ async function start() {
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.45;
   scene.add(new AmbientLight(0xffffff, 0.35));
-  const key = new DirectionalLight(0xfff4d6, 1.7); key.position.set(-300, 400, 600); scene.add(key);
-  const rim = new DirectionalLight(0xffdb15, 1.4); rim.position.set(400, -100, -300); scene.add(rim);
+  const key = new DirectionalLight(0xfff1d0, 1.7); key.position.set(-300, 400, 600); scene.add(key);
+  const rim = new DirectionalLight(0xe2bd6b, 1.4); rim.position.set(400, -100, -300); scene.add(rim);
   const camera = new PerspectiveCamera(28, 1, 10, 6000);
 
   // ---- badge artwork, drawn on a canvas so it uses the site's own fonts
@@ -44,28 +44,28 @@ async function start() {
   const fc = mk(), fx = fc.getContext("2d"), bc = mk(), bx = bc.getContext("2d");
   function front(label) {
     fx.save(); clip(fx);
-    fx.fillStyle = "#f4f2eb"; fx.fillRect(0, 0, CW, CH);
-    fx.fillStyle = "#ffdb15"; fx.fillRect(0, 0, CW, 190);
-    fx.fillStyle = "#0b0805"; fx.beginPath(); fx.roundRect(196, 34, 120, 26, 13); fx.fill();
+    fx.fillStyle = "#f3efe4"; fx.fillRect(0, 0, CW, CH);
+    fx.fillStyle = "#e2bd6b"; fx.fillRect(0, 0, CW, 190);
+    fx.fillStyle = "#0a1410"; fx.beginPath(); fx.roundRect(196, 34, 120, 26, 13); fx.fill();
     fx.textAlign = "center"; fx.textBaseline = "alphabetic";
     fx.font = "62px Bebas"; fx.fillText("FORMER EMPLOYEE", CW / 2, 150);
     let size = 300; fx.font = size + "px Bebas";
     while (fx.measureText(label).width > 430) { size -= 6; fx.font = size + "px Bebas"; }
     fx.fillText(label, CW / 2, 330 + size * 0.36);
-    fx.fillStyle = "#6b665b"; fx.font = "600 25px Archivo"; fx.fillText("ACCOUNT STATUS", CW / 2, 548);
-    fx.fillStyle = "#0b0805"; fx.font = "92px Bebas"; fx.fillText("STILL YOURS", CW / 2, 632);
+    fx.fillStyle = "#5f6b64"; fx.font = "600 25px Archivo"; fx.fillText("ACCOUNT STATUS", CW / 2, 548);
+    fx.fillStyle = "#0a1410"; fx.font = "92px Bebas"; fx.fillText("STILL YOURS", CW / 2, 632);
     let bxp = 56; const bars = [6, 2, 4, 2, 8, 3, 2, 6, 4, 2, 3, 8, 2, 4, 6, 2, 3, 2, 8, 4, 2, 6, 3, 2, 4, 8, 2, 3, 6, 2, 4, 2, 8, 3, 6, 2];
     bars.forEach((b, i) => { if (i % 2 === 0 && bxp < 456) fx.fillRect(bxp, 672, b, 56); bxp += b + 3; });
     fx.restore();
   }
   bx.save(); clip(bx);
-  bx.fillStyle = "#11100e"; bx.fillRect(0, 0, CW, CH);
-  bx.textAlign = "center"; bx.fillStyle = "#ffdb15"; bx.font = "170px Bebas"; bx.fillText("$66,691", CW / 2, 330);
-  bx.fillStyle = "#f4f2eb"; bx.font = "500 30px Archivo";
+  bx.fillStyle = "#0b1a15"; bx.fillRect(0, 0, CW, CH);
+  bx.textAlign = "center"; bx.fillStyle = "#e2bd6b"; bx.font = "170px Bebas"; bx.fillText("$66,691", CW / 2, 330);
+  bx.fillStyle = "#f3efe4"; bx.font = "500 30px Archivo";
   bx.fillText("average balance in a", CW / 2, 400); bx.fillText("forgotten 401(k)", CW / 2, 442);
-  bx.fillStyle = "#aaa496"; bx.font = "400 22px Archivo"; bx.fillText("Industry estimate, July 2025", CW / 2, 500);
-  bx.fillStyle = "#ffdb15"; bx.fillRect(0, 650, CW, 118);
-  bx.fillStyle = "#0b0805"; bx.font = "64px Bebas"; bx.fillText("OLD ACCOUNT GUIDE", CW / 2, 732);
+  bx.fillStyle = "#9db0a6"; bx.font = "400 22px Archivo"; bx.fillText("Industry estimate, July 2025", CW / 2, 500);
+  bx.fillStyle = "#e2bd6b"; bx.fillRect(0, 650, CW, 118);
+  bx.fillStyle = "#0a1410"; bx.font = "64px Bebas"; bx.fillText("STILL YOURS", CW / 2, 732);
   bx.restore();
   const labels = ["401(K)", "TSP", "403(B)", "457(B)", "IRA", "PENSION"]; let li = 0;
   front(labels[0]);
@@ -81,7 +81,7 @@ async function start() {
   sh.lineTo(-BW / 2, -BH / 2 + R); sh.absarc(-BW / 2 + R, -BH / 2 + R, R, Math.PI, Math.PI * 1.5);
   const body = new Mesh(
     new ExtrudeGeometry(sh, { depth: D, bevelEnabled: true, bevelSize: 1.2, bevelThickness: 1.2, bevelSegments: 3, curveSegments: 10 }).center(),
-    new MeshPhysicalMaterial({ color: 0x1a1917, roughness: 0.35, metalness: 0.2, clearcoat: 0.6 }));
+    new MeshPhysicalMaterial({ color: 0x0e2019, roughness: 0.35, metalness: 0.2, clearcoat: 0.6 }));
   const face = (tex) => new Mesh(new PlaneGeometry(BW - 2, BH - 2),
     new MeshPhysicalMaterial({ map: tex, transparent: true, alphaTest: 0.5, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25 }));
   const f = face(ft); f.position.z = D / 2 + 1.5;
@@ -98,7 +98,7 @@ async function start() {
   ribbonGeo.setAttribute("position", new BufferAttribute(rpos, 3));
   const idx = []; for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
   ribbonGeo.setIndex(idx);
-  const ribbon = new Mesh(ribbonGeo, new MeshStandardMaterial({ color: 0xffdb15, roughness: 0.7, metalness: 0, side: DoubleSide }));
+  const ribbon = new Mesh(ribbonGeo, new MeshStandardMaterial({ color: 0xe2bd6b, roughness: 0.7, metalness: 0, side: DoubleSide }));
   ribbon.frustumCulled = false; scene.add(ribbon);
 
   // ---- physics: points joined by fixed-length links (verlet)

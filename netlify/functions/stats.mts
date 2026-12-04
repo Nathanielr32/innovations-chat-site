@@ -32,11 +32,11 @@ export default async (req: Request) => {
   const pages = Object.entries(byPage).sort((a, b) => n(b[1], "view") - n(a[1], "view"));
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Site stats</title>
-<style>body{margin:0;padding:1.5rem;background:#080706;color:#f4f2eb;font:16px/1.5 system-ui,sans-serif}h1,h2{font-weight:700}h2{margin-top:2.5rem}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}.k div{background:#11100e;border:1px solid #2c2a25;border-radius:10px;padding:1rem}
-.k b{display:block;font-size:2.2rem;color:#ffdb15;line-height:1}.k span{color:#aaa496;font-size:.9rem}
-table{border-collapse:collapse;width:100%;max-width:60rem}th,td{text-align:right;padding:.5rem .6rem;border-bottom:1px solid #2c2a25}th:first-child,td:first-child{text-align:left}th{color:#ffdb15;font-size:.8rem;text-transform:uppercase}p{color:#aaa496;max-width:44rem}</style>
-<h1>Old Account Guide: last ${days} days</h1>
+<style>body{margin:0;padding:1.5rem;background:#06110d;color:#f3efe4;font:16px/1.5 system-ui,sans-serif}h1,h2{font-weight:700}h2{margin-top:2.5rem}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}.k div{background:#0b1a15;border:1px solid #1f3a30;border-radius:10px;padding:1rem}
+.k b{display:block;font-size:2.2rem;color:#e2bd6b;line-height:1}.k span{color:#9db0a6;font-size:.9rem}
+table{border-collapse:collapse;width:100%;max-width:60rem}th,td{text-align:right;padding:.5rem .6rem;border-bottom:1px solid #1f3a30}th:first-child,td:first-child{text-align:left}th{color:#e2bd6b;font-size:.8rem;text-transform:uppercase}p{color:#9db0a6;max-width:44rem}</style>
+<h1>Still Yours: last ${days} days</h1>
 <div class="k">
 <div><b>${n(total, "view")}</b><span>page views</span></div>
 <div><b>${n(total, "read")}</b><span>pages read most of the way</span></div>

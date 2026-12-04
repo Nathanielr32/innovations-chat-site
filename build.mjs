@@ -35,7 +35,7 @@ ${canonical}
 <meta property="og:title" content="${esc(text(title))}">
 <meta property="og:description" content="${esc(text(description))}">
 ${site.indexable ? "" : '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#080706">
+<meta name="theme-color" content="#06110d">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -221,7 +221,7 @@ write("404.html", shell({ title: "Page not found", description: "Page not found.
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });
 await bundle({ entryPoints: ["src/assets/hero3d.js"], bundle: true, minify: true, format: "esm", target: "es2020", outfile: path.join(out, "assets/hero3d.js"), logLevel: "warning" });
 for (const f of ["app.js", "archivo.woff2", "bebas.woff2"]) fs.copyFileSync(`src/assets/${f}`, path.join(out, "assets", f));
-write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffdb15"/><rect x="7" y="18" width="18" height="7" fill="#0b0805"/></svg>`);
+write("assets/icon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#e2bd6b"/><rect x="7" y="18" width="18" height="7" fill="#0a1410"/></svg>`);
 
 write("search-index.json", JSON.stringify(pages.map((p) => ({
   u: url(p.slug), t: text(p.title), d: text(p.description),

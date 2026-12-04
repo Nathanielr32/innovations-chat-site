@@ -2,7 +2,7 @@
 
 export const site = {
   // Working title. Change freely.
-  name: "Old Account Guide",
+  name: "Still Yours",
   tagline: "What to do with retirement money from a job you left",
   // Set to the live address before launch, for sitemap and share links.
   url: "https://old-account-guide.netlify.app",
